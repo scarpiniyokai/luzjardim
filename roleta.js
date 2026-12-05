@@ -12,6 +12,7 @@
   const result = document.getElementById('wheel-result');
   const confetti = document.getElementById('wheel-confetti');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.getElementById('wheel-pix-savings').textContent = offer.pixSavings;
 
   if (preview) {
     document.getElementById('wheel-preview').hidden = false;
@@ -21,7 +22,7 @@
     const quantity = offer.expressKits[0];
     const kit = quantity === 1 ? '1 painel' : `${quantity} painéis`;
     document.getElementById('wheel-disclosure').textContent =
-      `Todo giro revela o SEDEX grátis no kit com ${kit}. Os outros benefícios já acompanham o painel.`;
+      `O desconto no Pix já está no preço. Gire para liberar o SEDEX grátis no kit com ${kit}.`;
     document.getElementById('wheel-result-copy').textContent =
       `Benefício aplicado ao kit com ${kit}. Prazo estimado de entrega.`;
   }

@@ -539,6 +539,7 @@ dialog::backdrop { background: #0a1611ab; }
   height: clamp(13px, 4.1vw, 17px);
   color: #ffe0a1;
 }
+.wheel-sector-value { color: #fff0bf; font-size: clamp(.64rem, 3vw, .86rem); font-weight: 850; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wheel-sector-prize { color: #281b11; font-weight: 870; text-shadow: none; }
 .wheel-sector-prize .icon { --icon-bg: #e0ad53; color: #39291a; }
 .wheel-disc.is-spinning { animation: holiday-spin 3.3s cubic-bezier(.12,.67,.19,1) both; }

@@ -425,6 +425,7 @@
     openDialog,
     closeDialog,
     expressKits,
+    pixSavings: formatPrice(regularUnitPrice - offers.get(1)),
     applyFreeExpress(preview) {
       freeExpress = true;
       previewExpress = preview;
