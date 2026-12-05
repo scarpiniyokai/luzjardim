@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102b23">
-  <meta name="description" content="Ilumine a fachada com o Painel de Natal LED da Luz de Jardim. Escolha 1, 2 ou 3 painéis. Oferta no Pix com frete grátis.">
+  <meta name="description" content="Ilumine a fachada com o Painel de Natal LED da Luz de Jardim. Escolha 1, 2 ou 3 painéis. Oferta no Pix com PAC grátis.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Painel de Natal LED para Jardim | Luz de Jardim">
-  <meta property="og:description" content="Um espetáculo de Natal na sua fachada. A partir de R$ 39,90 no Pix, com frete grátis.">
+  <meta property="og:description" content="Um espetáculo de Natal na sua fachada. A partir de R$ 39,90 no Pix, com PAC grátis.">
   <title>Painel de Natal LED para Jardim | Luz de Jardim</title>
   <link rel="icon" type="image/svg+xml" href="assets/icone.svg">
   <link rel="stylesheet" href="styles.css">
@@ -22,7 +22,6 @@
     <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1.8 4h13.5v12H1.8zM15.3 8h3.4l3.3 4v4h-6.7"/><circle cx="6" cy="17" r="2.4" fill="var(--icon-bg, var(--paper))"/><circle cx="18.3" cy="17" r="2.4" fill="var(--icon-bg, var(--paper))"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2.5 8 3v5.7c0 5-3 8.4-8 10.3-5-1.9-8-5.3-8-10.3V5.5l8-3Z"/><path d="m8.6 12 2.2 2.2 4.6-4.7"/></symbol>
     <symbol id="i-pix" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m6.1 5.5 3.4-3.4a3.5 3.5 0 0 1 5 0l3.4 3.4h-.7c-1 0-1.8.4-2.5 1.1L12.4 9a.6.6 0 0 1-.8 0L9.3 6.6a3.5 3.5 0 0 0-2.5-1.1zm0 13h.7c1 0 1.8-.4 2.5-1.1l2.3-2.4a.6.6 0 0 1 .8 0l2.3 2.4a3.5 3.5 0 0 0 2.5 1.1h.7l-3.4 3.4a3.5 3.5 0 0 1-5 0zm-4-9L4.6 7h2.2c.5 0 1 .2 1.4.6l2.3 2.4c.8.8 2.2.8 3 0l2.3-2.4c.4-.4.9-.6 1.4-.6h2.2l2.5 2.5a3.5 3.5 0 0 1 0 5L19.4 17h-2.2c-.5 0-1-.2-1.4-.6L13.5 14c-.8-.8-2.2-.8-3 0l-2.3 2.4c-.4.4-.9.6-1.4.6H4.6l-2.5-2.5a3.5 3.5 0 0 1 0-5z"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19m-15 5h4"/></symbol>
     <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 5v14m4-14v14m4-14v14m3-14v14m4-14v14m3-14v14"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.4 1.4M6.4 17.6 5 19m14 0-1.4-1.4M6.4 6.4 5 5"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10 5h4m-3 14h2"/></symbol>
@@ -38,9 +37,13 @@
 
   <a class="skip" href="#produto">Ir para o produto</a>
   <div class="announcement">
-    <span><svg class="icon"><use href="#i-star"/></svg><span>Oferta de Natal no Pix</span></span>
-    <span class="announcement-divider"></span>
-    <span><svg class="icon"><use href="#i-truck"/></svg><span>Frete grátis</span></span>
+    <span class="launch-message"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span id="launch-copy">Promoção de lançamento termina em breve!</span></span>
+    <div class="countdown">
+      <span id="countdown-label">Até o Natal</span>
+      <time id="christmas-countdown" datetime="2026-12-25T00:00:00-03:00" role="timer" aria-labelledby="countdown-label">
+        <span><b data-countdown>--</b> dias</span><span><b data-countdown>--</b> h</span><span><b data-countdown>--</b> min</span><span><b data-countdown>--</b> s</span>
+      </time>
+    </div>
   </div>
   <header class="header">
     <div class="container header-inner">
@@ -81,25 +84,32 @@
       <div class="product-info">
         <p class="eyebrow"><svg class="icon"><use href="#i-star"/></svg> Iluminação natalina externa</p>
         <h1 id="product-title">Painel de Natal LED <em>para Jardim</em></h1>
+        <a href="#avaliacoes" class="rating">
+          <span class="rating-stars" aria-label="5 estrelas">★★★★★</span>
+          <strong>+352 avaliações</strong><span class="rating-origin">na loja original</span>
+        </a>
         <p class="product-description">Acenda a fachada com cenas animadas de Natal. Do trenó do Papai Noel ao boneco de neve, escolha o desenho do dia pelo celular.</p>
 
-        <div class="price-line" aria-live="polite"><strong id="headline-price">R$ 39,90</strong><span><svg class="icon pix"><use href="#i-pix"/></svg> no Pix</span></div>
+        <div class="price-block" aria-live="polite">
+          <p class="price-anchor">De <s id="headline-anchor">R$ 205,59</s></p>
+          <div class="price-line"><strong id="headline-price">R$ 39,90</strong><span><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg> no Pix</span></div>
+        </div>
         <fieldset id="offer-selector" class="offers">
           <legend>Escolha seu kit</legend>
           <label class="offer">
             <input type="radio" name="kit" value="1" checked>
             <span class="offer-copy"><strong>1 painel</strong><small>Para iluminar um espaço</small></span>
-            <span class="offer-prices"><strong>R$ 39,90</strong></span>
+            <span class="offer-prices"><s>R$ 205,59</s><strong>R$ 39,90</strong></span>
           </label>
           <label class="offer">
             <input type="radio" name="kit" value="2">
             <span class="offer-copy"><strong>Kit com 2 painéis</strong><small>Para decorar dois espaços</small></span>
-            <span class="offer-prices"><strong>R$ 69,90</strong><small>Economize R$ 9,90</small></span>
+            <span class="offer-prices"><s>R$ 411,18</s><strong>R$ 69,90</strong></span>
           </label>
           <label class="offer">
             <input type="radio" name="kit" value="3">
             <span class="offer-copy"><strong>Kit com 3 painéis</strong><small>Menor preço por painel</small></span>
-            <span class="offer-prices"><strong>R$ 99,90</strong><small>Economize R$ 19,80</small></span>
+            <span class="offer-prices"><s>R$ 616,77</s><strong>R$ 99,90</strong></span>
           </label>
         </fieldset>
 
@@ -107,15 +117,45 @@
           <button class="primary-button" type="button" data-buy><span>Comprar agora</span><svg class="icon"><use href="#i-arrow"/></svg></button>
           <button class="secondary-button" type="button" data-add><svg class="icon"><use href="#i-bag"/></svg> Adicionar ao carrinho</button>
         </div>
-        <div class="payments" aria-label="Formas de pagamento. Pix disponível. Cartão e boleto indisponíveis nesta oferta.">
-          <span class="payment-pix"><svg class="icon pix"><use href="#i-pix"/></svg> Pix</span>
-          <span class="payment-unavailable"><svg class="icon"><use href="#i-card"/></svg> Cartão</span>
-          <span class="payment-unavailable"><svg class="icon"><use href="#i-barcode"/></svg> Boleto</span>
-          <small>Oferta exclusiva no Pix</small>
+        <div class="payments">
+          <div class="payment-marks" role="group" aria-label="Pix disponível. Cartões e boleto indisponíveis para esta oferta.">
+            <span class="payment-tile payment-pix" role="img" aria-label="Pix disponível"><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg></span>
+            <span class="payment-tile" role="img" aria-label="Mastercard indisponível"><span class="payment-mark mastercard"></span></span>
+            <span class="payment-tile" role="img" aria-label="Visa indisponível"><span class="payment-mark visa"></span></span>
+            <span class="payment-tile" role="img" aria-label="American Express indisponível"><span class="payment-mark amex"></span></span>
+            <span class="payment-tile" role="img" aria-label="Diners Club indisponível"><span class="payment-mark diners"></span></span>
+            <span class="payment-tile" role="img" aria-label="Discover indisponível"><span class="payment-mark discover"></span></span>
+            <span class="payment-tile" role="img" aria-label="Elo indisponível"><span class="payment-mark elo"></span></span>
+            <span class="payment-tile" role="img" aria-label="Boleto indisponível"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
+          </div>
+          <p>Oferta exclusiva no Pix</p>
         </div>
-        <div class="delivery-note">
-          <svg class="icon"><use href="#i-truck"/></svg>
-          <p><strong>Frete grátis</strong><span>Consulte os prazos de PAC e SEDEX pelo CEP no checkout.</span></p>
+
+        <div class="delivery-quote" id="entrega">
+          <div class="delivery-heading">
+            <label for="shipping-cep"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Calcule a entrega pelo CEP</label>
+            <span>PAC grátis</span>
+          </div>
+          <form id="shipping-form" class="shipping-form" novalidate>
+            <input id="shipping-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" aria-describedby="shipping-error" required>
+            <button class="secondary-button" type="submit">Calcular</button>
+          </form>
+          <p id="shipping-error" class="shipping-error" role="alert" hidden>Digite um CEP com 8 números.</p>
+          <fieldset id="shipping-results" class="shipping-results" hidden>
+            <legend id="shipping-legend">Opções de entrega</legend>
+            <label class="shipping-option">
+              <input type="radio" name="shipping" value="pac" checked>
+              <span><strong>PAC</strong><small>4 a 7 dias úteis</small></span>
+              <strong>Grátis</strong>
+            </label>
+            <label class="shipping-option">
+              <input type="radio" name="shipping" value="sedex">
+              <span><strong>SEDEX</strong><small>3 a 5 dias úteis</small></span>
+              <strong>R$ 22,90</strong>
+            </label>
+            <p class="shipping-help">Confirme a modalidade no checkout.</p>
+          </fieldset>
+          <p id="shipping-status" class="visually-hidden" role="status"></p>
         </div>
       </div>
     </section>
@@ -162,6 +202,16 @@
       </div>
     </section>
 
+    <section class="container review-section" id="avaliacoes" aria-labelledby="reviews-title">
+      <div class="review-panel">
+        <div><h2 id="reviews-title">Avaliações de clientes</h2><p>Em breve, avaliações com fotos dos clientes.</p></div>
+        <div class="review-summary">
+          <span class="rating-stars" aria-label="5 estrelas">★★★★★</span>
+          <strong>+352 avaliações na loja original</strong>
+        </div>
+      </div>
+    </section>
+
     <section class="container faq" id="perguntas" aria-labelledby="faq-title">
       <div>
         <p class="eyebrow"><svg class="icon"><use href="#i-star"/></svg> Antes de comprar</p>
@@ -171,22 +221,49 @@
         <details><summary>O que vem no kit?<svg class="icon"><use href="#i-plus"/></svg></summary><p>O kit inclui 1, 2 ou 3 painéis LED, conforme a opção escolhida. O painel tem duas hastes de suporte, controle remoto e acesso aos desenhos pelo aplicativo.</p></details>
         <details><summary>Como monto o painel?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Posicione as duas hastes para sustentar o painel no espaço escolhido. Em seguida, ligue o painel e selecione a cena no aplicativo ou no controle remoto.</p></details>
         <details><summary>Posso mudar os desenhos?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Sim. O aplicativo tem mais de 50 cenas natalinas prontas e permite criar desenhos ou usar suas próprias imagens.</p></details>
-        <details><summary>Como consulto o prazo de entrega?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Informe seu CEP no checkout para conferir os prazos de PAC e SEDEX conforme a disponibilidade para o endereço. O frete é grátis.</p></details>
+        <details><summary>Como consulto o prazo de entrega?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Informe seu CEP no simulador acima. O PAC é grátis, com prazo de 4 a 7 dias úteis. O SEDEX custa R$ 22,90, com prazo de 3 a 5 dias úteis. Confirme a modalidade no checkout.</p></details>
         <details><summary>Quais formas de pagamento estão disponíveis?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Os preços promocionais de todos os kits são exclusivos para pagamento via Pix no checkout.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="./"><svg class="icon"><use href="#i-star"/></svg> Luz de Jardim</a>
-      <nav aria-label="Navegação do rodapé"><a href="#produto">Produto</a><a href="#perguntas">Envio e pagamento</a><a id="support-link" hidden>Atendimento</a></nav>
-      <small>© 2026 Luz de Jardim</small>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-identity">
+          <a class="footer-brand" href="./"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Luz de Jardim</a>
+          <p>Iluminação natalina para jardins e fachadas.</p>
+        </div>
+        <nav aria-label="Navegação do rodapé">
+          <h2>Informações</h2>
+          <a href="#produto">Ver o produto</a><a href="#entrega">Envio e prazos</a><a href="#perguntas">Dúvidas frequentes</a><a id="support-link" hidden>Atendimento</a>
+        </nav>
+        <div class="footer-payments">
+          <h2>Pagamento</h2>
+          <div class="payment-marks" role="group" aria-label="Pix disponível. Cartões e boleto indisponíveis para esta oferta.">
+            <span class="payment-tile payment-pix" role="img" aria-label="Pix disponível"><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg></span>
+            <span class="payment-tile" role="img" aria-label="Mastercard indisponível"><span class="payment-mark mastercard"></span></span>
+            <span class="payment-tile" role="img" aria-label="Visa indisponível"><span class="payment-mark visa"></span></span>
+            <span class="payment-tile" role="img" aria-label="American Express indisponível"><span class="payment-mark amex"></span></span>
+            <span class="payment-tile" role="img" aria-label="Diners Club indisponível"><span class="payment-mark diners"></span></span>
+            <span class="payment-tile" role="img" aria-label="Discover indisponível"><span class="payment-mark discover"></span></span>
+            <span class="payment-tile" role="img" aria-label="Elo indisponível"><span class="payment-mark elo"></span></span>
+            <span class="payment-tile" role="img" aria-label="Boleto indisponível"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
+          </div>
+          <p>Oferta disponível via Pix.</p>
+        </div>
+        <div class="footer-security">
+          <h2>Segurança</h2>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Conexão protegida por HTTPS</p>
+          <a href="https://transparencyreport.google.com/safe-browsing/search?url=luzjardim.vercel.app&amp;hl=pt_BR" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Consultar no Google Safe Browsing <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom"><small>© 2026 Luz de Jardim</small></div>
     </div>
   </footer>
 
   <div class="mobile-buy" id="mobile-buy" hidden>
-    <div><strong id="mobile-price">R$ 39,90</strong><small>no Pix · Frete grátis</small></div>
+    <div><strong id="mobile-price">R$ 39,90</strong><small>no Pix · PAC grátis</small></div>
     <a class="primary-button" href="#offer-selector">Escolher kit <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
 
@@ -209,12 +286,20 @@
         </div>
         <div class="cart-delivery">
           <svg class="icon"><use href="#i-truck"/></svg>
-          <div><strong>Frete grátis</strong><p>Confira os prazos de PAC e SEDEX pelo seu CEP no checkout.</p></div>
+          <div>
+            <strong>Entrega</strong>
+            <div id="cart-delivery-prompt"><p>PAC grátis em 4 a 7 dias úteis.</p><button class="cart-cep-button" id="cart-cep-button" type="button">Calcular pelo CEP</button></div>
+            <div id="cart-delivery-option" hidden>
+              <label class="visually-hidden" for="cart-shipping">Modalidade de entrega</label>
+              <select id="cart-shipping"><option value="pac">PAC grátis · 4 a 7 dias úteis</option><option value="sedex">SEDEX R$ 22,90 · 3 a 5 dias úteis</option></select>
+              <p class="shipping-help">Confirme a modalidade no checkout.</p>
+            </div>
+          </div>
         </div>
-        <div class="cart-totals">
+        <div class="cart-totals" aria-live="polite">
           <div><span>Subtotal</span><span id="cart-subtotal"></span></div>
           <div><span>Proteção de entrega</span><strong>Grátis</strong></div>
-          <div><span>Frete</span><strong>Grátis</strong></div>
+          <div><span id="cart-shipping-label">Frete via PAC</span><strong id="cart-shipping-price">Grátis</strong></div>
           <div class="cart-grand"><strong>Total no Pix</strong><strong id="cart-total"></strong></div>
         </div>
         <p class="cart-notice" id="cart-notice" hidden>O pagamento deste kit ainda não está disponível.</p>

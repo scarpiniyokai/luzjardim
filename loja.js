@@ -7,7 +7,13 @@
     [2, 6990],
     [3, 9990],
   ]);
-  const formatCurrency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const regularUnitPrice = 20559;
+  const shipping = new Map([
+    ['pac', { name: 'PAC', price: 0 }],
+    ['sedex', { name: 'SEDEX', price: 2290 }],
+  ]);
+  const currencyFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const formatPrice = (cents) => currencyFormatter.format(cents / 100);
   const campaignParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid'];
   const cartKey = 'luz-de-jardim:kit';
   const byId = (id) => document.getElementById(id);
@@ -15,6 +21,14 @@
   const choices = [...document.querySelectorAll('input[name="kit"]')];
   const checkoutLink = byId('checkout-link');
   const cartKit = byId('cart-kit');
+  const cartShipping = byId('cart-shipping');
+  const shippingForm = byId('shipping-form');
+  const shippingCep = byId('shipping-cep');
+  const shippingResults = byId('shipping-results');
+  const shippingStatus = byId('shipping-status');
+  const shippingInputs = [...shippingResults.querySelectorAll('input[name="shipping"]')];
+  let shippingMode = 'pac';
+  let quotedCep = '';
 
   function savedKit() {
     try {
@@ -26,10 +40,6 @@
   }
 
   let cartQuantity = savedKit();
-
-  function price(quantity) {
-    return formatCurrency.format(offers.get(quantity) / 100);
-  }
 
   function checkoutFor(quantity) {
     try {
@@ -51,8 +61,10 @@
   function selectOffer(quantity) {
     const choice = choices.find((option) => Number(option.value) === quantity);
     choice.checked = true;
-    byId('headline-price').textContent = price(quantity);
-    byId('mobile-price').textContent = price(quantity);
+    const currentPrice = formatPrice(offers.get(quantity));
+    byId('headline-price').textContent = currentPrice;
+    byId('headline-anchor').textContent = formatPrice(regularUnitPrice * quantity);
+    byId('mobile-price').textContent = currentPrice;
   }
 
   function renderCart() {
@@ -68,8 +80,15 @@
     if (!hasKit) return;
 
     cartKit.value = String(cartQuantity);
-    byId('cart-subtotal').textContent = price(cartQuantity);
-    byId('cart-total').textContent = price(cartQuantity);
+    const productPrice = offers.get(cartQuantity);
+    const delivery = shipping.get(shippingMode);
+    cartShipping.value = shippingMode;
+    byId('cart-delivery-prompt').hidden = Boolean(quotedCep);
+    byId('cart-delivery-option').hidden = !quotedCep;
+    byId('cart-shipping-label').textContent = `Frete via ${delivery.name}`;
+    byId('cart-shipping-price').textContent = delivery.price ? formatPrice(delivery.price) : 'Grátis';
+    byId('cart-subtotal').textContent = formatPrice(productPrice);
+    byId('cart-total').textContent = formatPrice(productPrice + delivery.price);
     const url = checkoutFor(cartQuantity);
     if (url) {
       checkoutLink.href = url;
@@ -80,6 +99,56 @@
     }
     byId('cart-notice').hidden = Boolean(url);
   }
+
+  function selectShipping(mode) {
+    if (!shipping.has(mode)) return;
+    shippingMode = mode;
+    shippingInputs.forEach((input) => { input.checked = input.value === mode; });
+    renderCart();
+  }
+
+  function showCepError(show) {
+    byId('shipping-error').hidden = !show;
+    if (show) shippingCep.setAttribute('aria-invalid', 'true');
+    else shippingCep.removeAttribute('aria-invalid');
+  }
+
+  shippingCep.addEventListener('input', () => {
+    const digits = shippingCep.value.replace(/\D/g, '').slice(0, 8);
+    shippingCep.value = digits.replace(/^(\d{5})(\d)/, '$1-$2');
+    showCepError(false);
+    if (quotedCep && quotedCep !== shippingCep.value) {
+      quotedCep = '';
+      shippingResults.hidden = true;
+      shippingStatus.textContent = '';
+      selectShipping('pac');
+    }
+  });
+
+  shippingForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!/^\d{5}-?\d{3}$/.test(shippingCep.value)) {
+      showCepError(true);
+      shippingCep.focus();
+      return;
+    }
+
+    showCepError(false);
+    quotedCep = shippingCep.value.replace(/^(\d{5})(\d{3})$/, '$1-$2');
+    shippingCep.value = quotedCep;
+    byId('shipping-legend').textContent = `Opções para o CEP ${quotedCep}`;
+    shippingResults.hidden = false;
+    shippingStatus.textContent = 'PAC grátis de 4 a 7 dias úteis ou SEDEX a 22 reais e 90 centavos de 3 a 5 dias úteis.';
+    renderCart();
+  });
+
+  shippingInputs.forEach((input) => input.addEventListener('change', () => selectShipping(input.value)));
+  cartShipping.addEventListener('change', () => selectShipping(cartShipping.value));
+  byId('cart-cep-button').addEventListener('click', () => {
+    cart.close();
+    shippingCep.focus();
+    byId('entrega').scrollIntoView({ block: 'center' });
+  });
 
   function setCart(quantity) {
     cartQuantity = quantity;
@@ -190,6 +259,38 @@
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) lightbox.close();
   });
+
+  const countdown = byId('christmas-countdown');
+  const countdownLabel = byId('countdown-label');
+  const countdownUnits = [...countdown.querySelectorAll('[data-countdown]')];
+  const christmasTime = Date.parse(countdown.dateTime);
+
+  function renderCountdown() {
+    const seconds = Math.max(0, Math.ceil((christmasTime - Date.now()) / 1000));
+    if (seconds === 0) {
+      countdown.hidden = true;
+      countdownLabel.textContent = 'Feliz Natal!';
+      byId('launch-copy').textContent = 'Promoção de lançamento';
+      return false;
+    }
+
+    const units = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ];
+    countdownUnits.forEach((unit, index) => {
+      unit.textContent = String(units[index]).padStart(2, '0');
+    });
+    return true;
+  }
+
+  if (renderCountdown()) {
+    const countdownInterval = setInterval(() => {
+      if (!renderCountdown()) clearInterval(countdownInterval);
+    }, 1000);
+  }
 
   const stickyBar = byId('mobile-buy');
   const cta = byId('shop-actions');
