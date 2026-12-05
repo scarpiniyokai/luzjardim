@@ -16,14 +16,14 @@
   if (preview) {
     document.getElementById('wheel-preview').hidden = false;
     document.getElementById('wheel-result-copy').textContent =
-      'Entrega em 3 a 5 dias úteis. O desconto está em demonstração nesta página.';
+      'Prévia do benefício. O prazo de entrega é estimado.';
   } else if (offer.expressKits.length === 1) {
     const quantity = offer.expressKits[0];
     const kit = quantity === 1 ? '1 painel' : `${quantity} painéis`;
     document.getElementById('wheel-disclosure').textContent =
-      `Presente garantido no kit com ${kit}. Todo giro vale o mesmo benefício.`;
+      `Todo giro revela o SEDEX grátis no kit com ${kit}. Os outros benefícios já acompanham o painel.`;
     document.getElementById('wheel-result-copy').textContent =
-      `Você ganhou SEDEX grátis no kit com ${kit}, com entrega em 3 a 5 dias úteis.`;
+      `Benefício aplicado ao kit com ${kit}. Prazo estimado de entrega.`;
   }
 
   const timer = setInterval(() => {
@@ -34,8 +34,10 @@
     offer.applyFreeExpress(preview);
     spin.hidden = true;
     result.hidden = false;
+    dialog.classList.add('wheel-won');
     document.getElementById('wheel-title').textContent = 'Seu presente de Natal';
     document.getElementById('wheel-disclosure').hidden = true;
+    dialog.setAttribute('aria-describedby', 'wheel-result-copy');
     if (dialog.open) document.getElementById('keep-wheel').focus();
     if (reducedMotion.matches || !dialog.open) return;
 
