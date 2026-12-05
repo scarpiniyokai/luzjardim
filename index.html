@@ -33,8 +33,7 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5M7.5 4.5l9 5"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   </svg>
 
   <a class="skip" href="#produto">Ir para o produto</a>
@@ -50,42 +49,47 @@
   <div class="promo-ticker" id="promo-ticker" aria-label="Destaques da oferta">
     <div class="promo-viewport">
       <div class="promo-track">
-      <div class="promo-group">
-        <span><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Frete grátis via PAC</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Promoção de Natal no Pix</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Mais de 50 cenas animadas</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Personalize pelo celular</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> 30 dias de garantia</span>
-      </div>
-      <div class="promo-group" aria-hidden="true">
-        <span><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Frete grátis via PAC</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Promoção de Natal no Pix</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Mais de 50 cenas animadas</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Personalize pelo celular</span>
-        <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> 30 dias de garantia</span>
-      </div>
+        <div class="promo-group">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Frete grátis via PAC</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Promoção de Natal no Pix</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Mais de 50 cenas animadas</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Personalize pelo celular</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> 30 dias de garantia</span>
+        </div>
+        <div class="promo-group" aria-hidden="true">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Frete grátis via PAC</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Promoção de Natal no Pix</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Mais de 50 cenas animadas</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Personalize pelo celular</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> 30 dias de garantia</span>
+        </div>
       </div>
     </div>
-    <button type="button" class="promo-toggle" id="promo-toggle" aria-label="Pausar a faixa de ofertas" aria-pressed="false">
-      <svg class="icon" aria-hidden="true"><use href="#i-pause" id="promo-toggle-icon"/></svg>
-    </button>
   </div>
   <header class="header">
     <div class="container header-inner">
-      <button class="cart-button" type="button" data-open-cart aria-label="Abrir carrinho">
-        <svg class="icon"><use href="#i-bag"/></svg><span class="cart-label">Carrinho</span><span class="cart-counter" id="cart-counter" hidden>0</span>
+      <button class="header-action menu-button" id="menu-button" type="button" aria-label="Abrir menu de navegação" aria-controls="menu-drawer" aria-expanded="false" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="header-action-label">Menu</span>
       </button>
       <a class="brand" href="./" aria-label="Luz de Jardim, início">
-        <img src="assets/luz-de-jardim.webp" width="560" height="104" alt="Luz de Jardim">
+        <img src="assets/luz-de-jardim.webp" width="560" height="103" alt="Luz de Jardim">
       </a>
-      <nav aria-label="Navegação principal">
-        <a href="#produto">Produto</a><a href="#inspiracao">Inspiração</a><a href="#perguntas">Dúvidas</a>
-      </nav>
+      <button class="header-action cart-button" type="button" data-open-cart aria-label="Abrir carrinho">
+        <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="header-action-label">Carrinho</span><span class="cart-counter" id="cart-counter" hidden>0</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="container product" id="produto" aria-labelledby="product-title">
+      <div class="product-intro">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Iluminação natalina externa</p>
+        <h1 id="product-title">Painel de Natal LED <em>para Jardim</em></h1>
+        <p class="rating">
+          <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+          <strong>+352 avaliações</strong>
+        </p>
+      </div>
       <div class="gallery" aria-label="Fotos do painel de Natal">
         <div class="gallery-stage" id="gallery-stage">
           <picture>
@@ -107,12 +111,6 @@
       </div>
 
       <div class="product-info">
-        <p class="eyebrow"><svg class="icon"><use href="#i-star"/></svg> Iluminação natalina externa</p>
-        <h1 id="product-title">Painel de Natal LED <em>para Jardim</em></h1>
-        <a href="#avaliacoes" class="rating">
-          <span class="rating-stars" aria-label="5 estrelas">★★★★★</span>
-          <strong>+352 avaliações</strong><span class="rating-origin">na loja original</span>
-        </a>
         <p class="product-description">Acenda a fachada com cenas animadas de Natal. Do trenó do Papai Noel ao boneco de neve, escolha o desenho do dia pelo celular.</p>
 
         <div class="price-block" aria-live="polite">
@@ -227,16 +225,6 @@
       </div>
     </section>
 
-    <section class="container review-section" id="avaliacoes" aria-labelledby="reviews-title">
-      <div class="review-panel">
-        <div><h2 id="reviews-title">Avaliações de clientes</h2><p>Em breve, avaliações com fotos dos clientes.</p></div>
-        <div class="review-summary">
-          <span class="rating-stars" aria-label="5 estrelas">★★★★★</span>
-          <strong>+352 avaliações na loja original</strong>
-        </div>
-      </div>
-    </section>
-
     <section class="container faq" id="perguntas" aria-labelledby="faq-title">
       <div>
         <p class="eyebrow"><svg class="icon"><use href="#i-star"/></svg> Antes de comprar</p>
@@ -291,6 +279,21 @@
     <div><strong id="mobile-price">R$ 39,90</strong><small>no Pix · PAC grátis</small></div>
     <a class="primary-button" href="#offer-selector">Escolher kit <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
+
+  <dialog class="menu-drawer" id="menu-drawer" aria-labelledby="menu-title">
+    <div class="menu-inner">
+      <header class="menu-header">
+        <h2 id="menu-title"><img src="assets/luz-de-jardim.webp" width="560" height="103" alt="Menu Luz de Jardim"></h2>
+        <button type="button" class="icon-button" data-close-menu aria-label="Fechar menu" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <nav class="menu-nav" aria-label="Navegação principal">
+        <a href="#produto"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Produto <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a href="#inspiracao"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Inspiração <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a href="#entrega"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Frete e entrega <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a href="#perguntas"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Dúvidas frequentes <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      </nav>
+    </div>
+  </dialog>
 
   <dialog class="cart" id="cart" aria-labelledby="cart-title">
     <div class="cart-inner">

@@ -292,13 +292,19 @@
     }, 1000);
   }
 
-  const promoTicker = byId('promo-ticker');
-  const promoToggle = byId('promo-toggle');
-  promoToggle.addEventListener('click', () => {
-    const paused = promoTicker.classList.toggle('promo-paused');
-    promoToggle.setAttribute('aria-pressed', String(paused));
-    promoToggle.setAttribute('aria-label', paused ? 'Retomar a faixa de ofertas' : 'Pausar a faixa de ofertas');
-    byId('promo-toggle-icon').setAttribute('href', paused ? '#i-play' : '#i-pause');
+  const menuButton = byId('menu-button');
+  const menuDrawer = byId('menu-drawer');
+  menuButton.addEventListener('click', () => {
+    menuDrawer.showModal();
+    menuButton.setAttribute('aria-expanded', 'true');
+  });
+  menuDrawer.addEventListener('click', (event) => {
+    if (event.target === menuDrawer || event.target.closest('[data-close-menu], a')) {
+      menuDrawer.close();
+    }
+  });
+  menuDrawer.addEventListener('close', () => {
+    menuButton.setAttribute('aria-expanded', 'false');
   });
 
   const stickyBar = byId('mobile-buy');
