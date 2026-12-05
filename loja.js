@@ -19,12 +19,6 @@
   const byId = (id) => document.getElementById(id);
   const cart = byId('cart');
   const choices = [...document.querySelectorAll('input[name="kit"]')];
-  document.querySelectorAll('[data-stock-kit]').forEach((badge) => {
-    if (config.ultimasUnidades?.includes(Number(badge.dataset.stockKit))) {
-      badge.textContent = 'Últimas unidades';
-      badge.classList.add('is-low-stock');
-    }
-  });
   byId('reclame-aqui-profile').hidden = !config.perfilReclameAqui;
   const checkoutLink = byId('checkout-link');
   const cartKit = byId('cart-kit');
@@ -103,6 +97,17 @@
   }
 
   const expressKits = [...offers.keys()].filter((kit) => checkoutUrl(config.checkoutSedexGratis?.[kit]));
+
+  document.querySelectorAll('[data-stock-kit]').forEach((badge) => {
+    const kit = Number(badge.dataset.stockKit);
+    if (!checkoutUrl(config.checkout?.[kit]) && !expressKits.includes(kit)) {
+      badge.textContent = 'Checkout em breve';
+      badge.classList.add('is-coming-soon');
+    } else if (config.ultimasUnidades?.includes(kit)) {
+      badge.textContent = 'Últimas unidades';
+      badge.classList.add('is-low-stock');
+    }
+  });
 
   function expressApplies(quantity) {
     return freeExpress && (previewExpress || expressKits.includes(quantity));
@@ -313,6 +318,7 @@
     fullImage.alt = photo.alt;
     stage.classList.toggle('gallery-contain', Boolean(photo.contain));
     byId('photo-label').textContent = photo.label;
+    byId('photo-count').textContent = `${activePhoto + 1} / ${photos.length}`;
     byId('gallery-status').textContent = `${activePhoto + 1} de ${photos.length}. ${photo.label}.`;
     thumbnails.forEach((button, i) => button.setAttribute('aria-pressed', i === activePhoto ? 'true' : 'false'));
   }

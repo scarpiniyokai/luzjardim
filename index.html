@@ -89,9 +89,10 @@
       <div class="product-intro">
         <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Iluminação natalina externa</p>
         <h1 id="product-title">Painel de Natal LED <em>para Jardim</em></h1>
-        <a class="rating" href="#avaliacoes">
-          <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
-          <strong>+352 avaliações</strong>
+        <a class="rating" href="#avaliacoes" aria-label="Nota 4,9 de 5. Mais de 352 avaliações. Ver avaliações dos clientes.">
+          <span class="rating-value"><strong>4,9</strong><span>/5</span></span>
+          <span class="rating-stars rating-stars-overall" aria-hidden="true">★★★★★</span>
+          <span class="rating-count">+352 avaliações <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
         </a>
       </div>
       <div class="gallery" aria-label="Fotos do painel de Natal">
@@ -101,6 +102,7 @@
             <img id="gallery-image" src="assets/treno.webp" fetchpriority="high" width="1040" height="875" alt="Painel LED com trenó e renas iluminando a frente de uma casa">
           </picture>
           <span class="photo-label" id="photo-label">Trenó e renas</span>
+          <span class="photo-count" id="photo-count" aria-hidden="true">1 / 5</span>
           <button class="gallery-control previous" type="button" data-gallery-step="-1" aria-label="Foto anterior"><svg class="icon"><use href="#i-chevron"/></svg></button>
           <button class="gallery-control next" type="button" data-gallery-step="1" aria-label="Próxima foto"><svg class="icon"><use href="#i-chevron"/></svg></button>
           <button class="gallery-control zoom" type="button" id="zoom-button" aria-label="Ampliar foto"><svg class="icon"><use href="#i-zoom"/></svg></button>
@@ -118,46 +120,48 @@
       <div class="product-info">
         <p class="product-description">Acenda a fachada com cenas animadas de Natal. Do trenó do Papai Noel ao boneco de neve, escolha o desenho do dia pelo celular.</p>
 
-        <div class="price-block" aria-live="polite">
-          <p class="price-anchor">De <s id="headline-anchor">R$ 205,59</s></p>
-          <div class="price-line"><strong id="headline-price">R$ 39,90</strong><span><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg> no Pix</span></div>
-          <p class="installment"><span id="installment-price">3x de R$ 68,53</span> <small>· Simulação sobre o preço normal. Promoção fora do parcelamento.</small></p>
-        </div>
-        <fieldset id="offer-selector" class="offers">
-          <legend>Escolha seu kit</legend>
-          <label class="offer">
-            <input type="radio" name="kit" value="1" checked>
-            <span class="offer-copy"><strong>1 painel</strong><small>Para iluminar um espaço</small><span class="offer-stock" data-stock-kit="1">Oferta de Natal</span></span>
-            <span class="offer-prices"><s>R$ 205,59</s><strong>R$ 39,90</strong></span>
-          </label>
-          <label class="offer">
-            <input type="radio" name="kit" value="2">
-            <span class="offer-copy"><strong>Kit com 2 painéis</strong><small>Para decorar dois espaços</small><span class="offer-stock" data-stock-kit="2">Oferta de Natal</span></span>
-            <span class="offer-prices"><s>R$ 411,18</s><strong>R$ 69,90</strong></span>
-          </label>
-          <label class="offer">
-            <input type="radio" name="kit" value="3">
-            <span class="offer-copy"><strong>Kit com 3 painéis</strong><small>Menor preço por painel</small><span class="offer-stock" data-stock-kit="3">Oferta de Natal</span></span>
-            <span class="offer-prices"><s>R$ 616,77</s><strong>R$ 99,90</strong></span>
-          </label>
-        </fieldset>
-
-        <div class="shop-actions" id="shop-actions">
-          <button class="primary-button" type="button" data-buy><span>Comprar agora</span><svg class="icon"><use href="#i-arrow"/></svg></button>
-          <button class="secondary-button" type="button" data-add><svg class="icon"><use href="#i-bag"/></svg> Adicionar ao carrinho</button>
-        </div>
-        <div class="payments">
-          <div class="payment-marks" role="group" aria-label="Pix e boleto disponíveis no checkout. Condições do cartão sob consulta.">
-            <span class="payment-tile payment-pix" role="img" aria-label="Pix disponível"><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg></span>
-            <span class="payment-tile" role="img" aria-label="Mastercard · condições sob consulta"><span class="payment-mark mastercard"></span></span>
-            <span class="payment-tile" role="img" aria-label="Visa · condições sob consulta"><span class="payment-mark visa"></span></span>
-            <span class="payment-tile" role="img" aria-label="American Express · condições sob consulta"><span class="payment-mark amex"></span></span>
-            <span class="payment-tile" role="img" aria-label="Diners Club · condições sob consulta"><span class="payment-mark diners"></span></span>
-            <span class="payment-tile" role="img" aria-label="Discover · condições sob consulta"><span class="payment-mark discover"></span></span>
-            <span class="payment-tile" role="img" aria-label="Elo · condições sob consulta"><span class="payment-mark elo"></span></span>
-            <span class="payment-tile payment-boleto" role="img" aria-label="Boleto disponível no checkout"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
+        <div class="purchase-panel">
+          <div class="price-block" aria-live="polite">
+            <p class="price-anchor">De <s id="headline-anchor">R$ 205,59</s></p>
+            <div class="price-line"><strong id="headline-price">R$ 39,90</strong><span><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg> no Pix</span></div>
+            <p class="installment"><span id="installment-price">3x de R$ 68,53</span> <small>· Simulação sobre o preço normal. Promoção fora do parcelamento.</small></p>
           </div>
-          <p>Pix e boleto no checkout</p>
+          <fieldset id="offer-selector" class="offers">
+            <legend>Escolha seu kit</legend>
+            <label class="offer">
+              <input type="radio" name="kit" value="1" checked>
+              <span class="offer-copy"><strong>1 painel</strong><small>Para iluminar um espaço</small><span class="offer-stock" data-stock-kit="1">Oferta de Natal</span></span>
+              <span class="offer-prices"><s>R$ 205,59</s><strong>R$ 39,90</strong></span>
+            </label>
+            <label class="offer">
+              <input type="radio" name="kit" value="2">
+              <span class="offer-copy"><strong>Kit com 2 painéis</strong><small>R$ 34,95 por painel</small><span class="offer-stock" data-stock-kit="2">Oferta de Natal</span></span>
+              <span class="offer-prices"><s>R$ 411,18</s><strong>R$ 69,90</strong></span>
+            </label>
+            <label class="offer">
+              <input type="radio" name="kit" value="3">
+              <span class="offer-copy"><strong>Kit com 3 painéis</strong><small>R$ 33,30 por painel</small><span class="offer-stock" data-stock-kit="3">Oferta de Natal</span></span>
+              <span class="offer-prices"><s>R$ 616,77</s><strong>R$ 99,90</strong></span>
+            </label>
+          </fieldset>
+
+          <div class="shop-actions" id="shop-actions">
+            <button class="primary-button" type="button" data-buy><span>Comprar agora</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="secondary-button" type="button" data-add><svg class="icon"><use href="#i-bag"/></svg> Adicionar ao carrinho</button>
+          </div>
+          <div class="payments">
+            <div class="payment-marks" role="group" aria-label="Pix e boleto disponíveis no checkout. Condições do cartão sob consulta.">
+              <span class="payment-tile payment-pix" role="img" aria-label="Pix disponível"><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg></span>
+              <span class="payment-tile" role="img" aria-label="Mastercard · condições sob consulta"><span class="payment-mark mastercard"></span></span>
+              <span class="payment-tile" role="img" aria-label="Visa · condições sob consulta"><span class="payment-mark visa"></span></span>
+              <span class="payment-tile" role="img" aria-label="American Express · condições sob consulta"><span class="payment-mark amex"></span></span>
+              <span class="payment-tile" role="img" aria-label="Diners Club · condições sob consulta"><span class="payment-mark diners"></span></span>
+              <span class="payment-tile" role="img" aria-label="Discover · condições sob consulta"><span class="payment-mark discover"></span></span>
+              <span class="payment-tile" role="img" aria-label="Elo · condições sob consulta"><span class="payment-mark elo"></span></span>
+              <span class="payment-tile payment-boleto" role="img" aria-label="Boleto disponível no checkout"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
+            </div>
+            <p>Pix e boleto no checkout</p>
+          </div>
         </div>
 
         <div class="delivery-quote" id="entrega">
@@ -242,10 +246,12 @@
       <div class="container">
         <h2 id="review-title">Avaliações de clientes</h2>
         <div class="review-layout">
-          <aside class="review-summary" aria-label="Resumo dos depoimentos">
-            <div class="review-score"><strong>5,0</strong><span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span></div>
+          <aside class="review-summary" aria-label="Resumo das avaliações">
+            <div class="review-score">
+              <span class="rating-value" role="img" aria-label="Nota 4,9 de 5"><strong aria-hidden="true">4,9</strong><span aria-hidden="true">/5</span></span>
+              <span class="rating-stars rating-stars-overall" aria-hidden="true">★★★★★</span>
+            </div>
             <p><strong>+352 avaliações</strong></p>
-            <p>Média dos depoimentos exibidos</p>
           </aside>
           <div class="review-browser">
             <div id="review-filters" class="review-filters" role="group" aria-label="Filtrar avaliações" hidden>
