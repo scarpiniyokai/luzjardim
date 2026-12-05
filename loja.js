@@ -362,7 +362,7 @@
       card.hidden = !matchesFilter || matches > reviewLimit;
     });
     const shown = Math.min(matches, reviewLimit);
-    byId('review-count').textContent = `${shown} de ${matches}`;
+    byId('review-count').textContent = `${shown} depoimentos exibidos`;
     reviewMore.hidden = shown === matches;
     reviewFilters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.reviewFilter === reviewFilter)));
   }
