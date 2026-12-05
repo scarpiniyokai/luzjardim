@@ -19,6 +19,13 @@
   const byId = (id) => document.getElementById(id);
   const cart = byId('cart');
   const choices = [...document.querySelectorAll('input[name="kit"]')];
+  document.querySelectorAll('[data-stock-kit]').forEach((badge) => {
+    if (config.ultimasUnidades?.includes(Number(badge.dataset.stockKit))) {
+      badge.textContent = 'Últimas unidades';
+      badge.classList.add('is-low-stock');
+    }
+  });
+  byId('reclame-aqui-profile').hidden = !config.perfilReclameAqui;
   const checkoutLink = byId('checkout-link');
   const cartKit = byId('cart-kit');
   const cartShipping = byId('cart-shipping');
@@ -340,23 +347,42 @@
   });
 
   const reviewList = byId('review-list');
-  const reviewButtons = [...document.querySelectorAll('[data-review-step]')];
+  const reviewCards = [...reviewList.querySelectorAll('.review-card')];
+  const reviewFilters = [...document.querySelectorAll('[data-review-filter]')];
+  const reviewMore = byId('review-more');
+  const firstReviews = 3;
+  let reviewFilter = 'all';
+  let reviewLimit = firstReviews;
 
-  function updateReviewButtons() {
-    const maxScroll = reviewList.scrollWidth - reviewList.clientWidth;
-    reviewButtons[0].disabled = reviewList.scrollLeft < 2;
-    reviewButtons[1].disabled = maxScroll - reviewList.scrollLeft < 2;
+  function renderReviews() {
+    let matches = 0;
+    reviewCards.forEach((card) => {
+      const matchesFilter = reviewFilter === 'all' || card.querySelector('[data-review-photo]');
+      if (matchesFilter) matches += 1;
+      card.hidden = !matchesFilter || matches > reviewLimit;
+    });
+    const shown = Math.min(matches, reviewLimit);
+    byId('review-count').textContent = `${shown} de ${matches}`;
+    reviewMore.hidden = shown === matches;
+    reviewFilters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.reviewFilter === reviewFilter)));
   }
 
-  reviewButtons.forEach((button) => button.addEventListener('click', () => {
-    const cardWidth = reviewList.firstElementChild.getBoundingClientRect().width;
-    const gap = Number.parseFloat(getComputedStyle(reviewList).columnGap) || 0;
-    const left = (cardWidth + gap) * Number(button.dataset.reviewStep);
-    reviewList.scrollBy({ left });
+  reviewFilters.forEach((button) => button.addEventListener('click', () => {
+    if (button.dataset.reviewFilter === reviewFilter) return;
+    reviewFilter = button.dataset.reviewFilter;
+    reviewLimit = firstReviews;
+    renderReviews();
   }));
-  reviewList.addEventListener('scroll', updateReviewButtons, { passive: true });
-  window.addEventListener('resize', updateReviewButtons);
-  updateReviewButtons();
+  reviewMore.addEventListener('click', () => {
+    const previouslyHidden = reviewCards.find((card) =>
+      card.hidden && (reviewFilter === 'all' || card.querySelector('[data-review-photo]')));
+    reviewLimit += firstReviews;
+    renderReviews();
+    previouslyHidden?.querySelector('h3').focus();
+  });
+
+  renderReviews();
+  byId('review-filters').hidden = false;
 
   reviewList.addEventListener('click', (event) => {
     const button = event.target.closest('[data-review-photo]');
