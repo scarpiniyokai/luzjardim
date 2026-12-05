@@ -14,7 +14,7 @@ Em [ofertas.js](ofertas.js), preencha as três URLs HTTPS geradas pela plataform
 
 Configure o preço de cada kit e habilite Pix e boleto nos respectivos checkouts. Os valores promocionais da vitrine são para Pix. A vitrine simula as tarifas fixas depois da validação do formato do CEP. O cliente confirma a modalidade no checkout. As UTMs, o `fbclid` e o `gclid` da página são repassados quando não existem no link configurado. Enquanto um link estiver vazio, o carrinho mantém a finalização indisponível para aquele kit.
 
-A roleta fica disponível para os visitantes quando os três links de `checkoutSedexGratis` estiverem preenchidos com checkouts que realmente ofereçam SEDEX a R$ 0,00. Para testar a interface antes da ativação, abra `/?previa-roleta=1`. A prévia não encaminha uma entrega de SEDEX grátis a um checkout de frete comum.
+A roleta fica disponível para os visitantes quando ao menos um link de `checkoutSedexGratis` estiver preenchido com um checkout que realmente ofereça SEDEX a R$ 0,00. O benefício só se aplica aos kits habilitados. Para testar a interface antes da ativação, abra `/?previa-roleta=1`. A prévia não encaminha uma entrega de SEDEX grátis a um checkout de frete comum.
 
 Os três banners de checkout em JPG ficam em `banners/`, no formato 1200 × 600 px.
 

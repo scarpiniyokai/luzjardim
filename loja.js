@@ -30,6 +30,7 @@
   let shippingMode = 'pac';
   let quotedCep = '';
   let freeExpress = false;
+  let previewExpress = false;
 
   const dialogs = [...document.querySelectorAll('dialog')];
   const dialogStateKey = 'lojaDialog';
@@ -94,8 +95,33 @@
     }
   }
 
+  const expressKits = [...offers.keys()].filter((kit) => checkoutUrl(config.checkoutSedexGratis?.[kit]));
+
+  function expressApplies(quantity) {
+    return freeExpress && (previewExpress || expressKits.includes(quantity));
+  }
+
+  function expressPrice(quantity) {
+    const includedInCheckout = expressKits.includes(quantity) &&
+      checkoutUrl(config.checkout?.[quantity])?.href === checkoutUrl(config.checkoutSedexGratis[quantity]).href;
+    return expressApplies(quantity) || includedInCheckout ? 0 : shipping.get('sedex').price;
+  }
+
+  function selectedKit() {
+    return Number(choices.find((choice) => choice.checked).value);
+  }
+
+  function updateExpressQuote(quantity) {
+    const eligible = expressApplies(quantity);
+    const price = expressPrice(quantity);
+    byId('sedex-quote-price').textContent = price ? formatPrice(price) : 'Grátis';
+    byId('shipping-perk').hidden = !eligible;
+  }
+
   function checkoutFor(quantity) {
-    const links = freeExpress && shippingMode === 'sedex' ? config.checkoutSedexGratis : config.checkout;
+    const redeem = shippingMode === 'sedex' && expressApplies(quantity);
+    if (redeem && previewExpress) return null;
+    const links = redeem ? config.checkoutSedexGratis : config.checkout;
     const url = checkoutUrl(links?.[quantity]);
     if (!url) return null;
 
@@ -117,6 +143,7 @@
     byId('headline-anchor').textContent = formatPrice(regularPrice);
     byId('installment-price').textContent = `3x de ${formatPrice(regularPrice / 3)}`;
     byId('mobile-price').textContent = currentPrice;
+    updateExpressQuote(quantity);
   }
 
   function renderCart() {
@@ -133,14 +160,19 @@
 
     cartKit.value = String(cartQuantity);
     const productPrice = offers.get(cartQuantity);
-    const delivery = shipping.get(shippingMode);
-    cartShipping.value = shippingMode;
-    byId('cart-delivery-prompt').hidden = Boolean(quotedCep || freeExpress);
-    byId('cart-delivery-option').hidden = !quotedCep && !freeExpress;
+    const eligible = expressApplies(cartQuantity);
+    const selectedMode = quotedCep || eligible ? shippingMode : 'pac';
+    const delivery = shipping.get(selectedMode);
+    const sedexPrice = expressPrice(cartQuantity);
+    const shippingPrice = selectedMode === 'sedex' ? sedexPrice : delivery.price;
+    cartShipping.value = selectedMode;
+    byId('cart-sedex-option').textContent = `SEDEX ${sedexPrice ? formatPrice(sedexPrice) : 'grátis'} · 3 a 5 dias úteis`;
+    byId('cart-delivery-prompt').hidden = Boolean(quotedCep || eligible);
+    byId('cart-delivery-option').hidden = !quotedCep && !eligible;
     byId('cart-shipping-label').textContent = `Frete via ${delivery.name}`;
-    byId('cart-shipping-price').textContent = delivery.price ? formatPrice(delivery.price) : 'Grátis';
+    byId('cart-shipping-price').textContent = shippingPrice ? formatPrice(shippingPrice) : 'Grátis';
     byId('cart-subtotal').textContent = formatPrice(productPrice);
-    byId('cart-total').textContent = formatPrice(productPrice + delivery.price);
+    byId('cart-total').textContent = formatPrice(productPrice + shippingPrice);
     const url = checkoutFor(cartQuantity);
     if (url) {
       checkoutLink.href = url;
@@ -173,7 +205,7 @@
       quotedCep = '';
       shippingResults.hidden = true;
       shippingStatus.textContent = '';
-      selectShipping(freeExpress ? 'sedex' : 'pac');
+      selectShipping(expressApplies(selectedKit()) ? 'sedex' : 'pac');
     }
   });
 
@@ -190,7 +222,7 @@
     shippingCep.value = quotedCep;
     byId('shipping-legend').textContent = `Opções para o CEP ${quotedCep}`;
     shippingResults.hidden = false;
-    shippingStatus.textContent = `PAC grátis de 4 a 7 dias úteis ou SEDEX ${freeExpress ? 'grátis' : 'a 22 reais e 90 centavos'} de 3 a 5 dias úteis.`;
+    shippingStatus.textContent = `PAC grátis de 5 a 7 dias úteis ou SEDEX ${expressPrice(selectedKit()) ? 'a 22 reais e 90 centavos' : 'grátis'} de 3 a 5 dias úteis.`;
     renderCart();
   });
 
@@ -219,8 +251,7 @@
   }
 
   function addSelectedKit(skipCart) {
-    const selected = choices.find((option) => option.checked);
-    const quantity = Number(selected.value);
+    const quantity = selectedKit();
     setCart(quantity);
 
     const url = skipCart ? checkoutFor(quantity) : null;
@@ -248,7 +279,7 @@
     if (event.target === cart) closeDialog(cart);
   });
 
-  if (cartQuantity) selectOffer(cartQuantity);
+  selectOffer(cartQuantity || selectedKit());
   renderCart();
 
   const photos = [
@@ -362,15 +393,13 @@
   window.LUZ_DE_JARDIM_OFERTA = {
     openDialog,
     closeDialog,
-    freeExpressEnabled: Boolean(config.checkoutSedexGratis) &&
-      [...offers.keys()].every((kit) => checkoutUrl(config.checkoutSedexGratis[kit])),
+    expressKits,
     applyFreeExpress(preview) {
       freeExpress = true;
-      shipping.get('sedex').price = 0;
-      byId('sedex-quote-price').textContent = 'Grátis';
-      byId('cart-sedex-option').textContent = 'SEDEX grátis · 3 a 5 dias úteis';
-      byId('shipping-perk').hidden = false;
+      previewExpress = preview;
       if (preview) byId('shipping-perk-text').textContent = 'Prévia da entrega com SEDEX grátis.';
+      if (!preview && !expressApplies(selectedKit())) selectOffer(expressKits[0]);
+      updateExpressQuote(selectedKit());
       selectShipping('sedex');
     },
   };

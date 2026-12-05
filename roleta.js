@@ -3,8 +3,8 @@
 
   const offer = window.LUZ_DE_JARDIM_OFERTA;
   const query = new URLSearchParams(location.search);
-  const preview = query.get('previa-roleta') === '1' && !offer?.freeExpressEnabled;
-  if (!offer?.freeExpressEnabled && !preview) return;
+  const preview = query.get('previa-roleta') === '1';
+  if (!offer || (!offer.expressKits.length && !preview)) return;
 
   const dialog = document.getElementById('wheel-dialog');
   const spin = document.getElementById('spin-wheel');
@@ -17,6 +17,13 @@
     document.getElementById('wheel-preview').hidden = false;
     document.getElementById('wheel-result-copy').textContent =
       'Entrega em 3 a 5 dias úteis. O desconto está em demonstração nesta página.';
+  } else if (offer.expressKits.length === 1) {
+    const quantity = offer.expressKits[0];
+    const kit = quantity === 1 ? '1 painel' : `${quantity} painéis`;
+    document.getElementById('wheel-disclosure').textContent =
+      `Presente garantido no kit com ${kit}. Todo giro vale o mesmo benefício.`;
+    document.getElementById('wheel-result-copy').textContent =
+      `Você ganhou SEDEX grátis no kit com ${kit}, com entrega em 3 a 5 dias úteis.`;
   }
 
   const timer = setInterval(() => {

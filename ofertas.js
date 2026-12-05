@@ -5,9 +5,9 @@ window.LUZ_DE_JARDIM = {
     2: '', // 2 painéis · R$ 69,90
     3: '', // 3 painéis · R$ 99,90
   },
-  // Para ativar a campanha, use links com SEDEX a R$ 0,00 configurado em cada pedido.
+  // Informe aqui somente checkouts confirmados com SEDEX a R$ 0,00.
   checkoutSedexGratis: {
-    1: '',
+    1: 'https://checkout.masterfypagamentos.com/link/paineldenatal',
     2: '',
     3: '',
   },
