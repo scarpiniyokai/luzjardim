@@ -240,33 +240,73 @@
 
     <section class="reviews" id="avaliacoes" aria-labelledby="review-title">
       <div class="container">
-        <h2 id="review-title">Quem já iluminou <em>o Natal</em></h2>
-        <p class="review-subtitle">Avaliações de clientes</p>
-        <div class="review-grid">
+        <div class="review-heading">
+          <h2 id="review-title">Avaliações de clientes</h2>
+          <div class="review-controls" aria-label="Navegar pelas avaliações">
+            <button class="icon-button" data-review-step="-1" type="button" aria-label="Avaliação anterior" aria-controls="review-list"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <button class="icon-button" data-review-step="1" type="button" aria-label="Próxima avaliação" aria-controls="review-list"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          </div>
+        </div>
+        <div class="review-grid" id="review-list" tabindex="0" role="region" aria-label="Lista de avaliações">
           <article class="review-card">
             <div class="review-person"><img src="assets/cliente-1.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Laura M.</h3><p>Salvador, BA</p></div></div>
             <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
             <blockquote>Muitooo lindo, chegou tudo certinho comprei logo 2 pra enfeitar o quintal</blockquote>
+            <figure class="review-figure">
+              <button class="review-photo" data-review-photo type="button" aria-label="Ampliar imagem do painel">
+                <img src="assets/ambiente-treno.webp" width="720" height="720" alt="Painel com Papai Noel e renas no jardim" loading="lazy" decoding="async">
+                <span class="review-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </button>
+              <figcaption>Imagem ilustrativa do painel</figcaption>
+            </figure>
           </article>
           <article class="review-card">
             <div class="review-person"><img src="assets/cliente-2.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Slvio Catarino</h3><p>São Paulo, SP</p></div></div>
             <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
             <blockquote>bem bonito da pra trocar os desenhos pelo celular gostei demais ficou muito bonito no jardim</blockquote>
+            <figure class="review-figure">
+              <button class="review-photo" data-review-photo type="button" aria-label="Ampliar imagem do painel">
+                <img src="assets/ambiente-arvore.webp" width="720" height="720" alt="Painel de Natal com árvore iluminada e presentes" loading="lazy" decoding="async">
+                <span class="review-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </button>
+              <figcaption>Imagem ilustrativa do painel</figcaption>
+            </figure>
           </article>
           <article class="review-card">
             <div class="review-person"><img src="assets/cliente-3.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Rogério Souza</h3><p>Curitiba</p></div></div>
             <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
             <blockquote>Nossa muito top os vizinhos ficaram perguntando aonde eu comprei kkkkkkkk recomendo 100% chego rapidinho!</blockquote>
+            <figure class="review-figure">
+              <button class="review-photo" data-review-photo type="button" aria-label="Ampliar imagem do painel">
+                <img src="assets/ambiente-neve.webp" width="720" height="720" alt="Painel com boneco de neve e ajudante do Papai Noel" loading="lazy" decoding="async">
+                <span class="review-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </button>
+              <figcaption>Imagem ilustrativa do painel</figcaption>
+            </figure>
           </article>
           <article class="review-card">
             <div class="review-person"><img src="assets/cliente-4.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Ana Santos</h3><p>Rio de Janeiro</p></div></div>
             <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
             <blockquote>Muito lindo chego muito rapido, amei demais comprei logo os 3 e ja dei de presente também!!!</blockquote>
+            <figure class="review-figure">
+              <button class="review-photo" data-review-photo type="button" aria-label="Ampliar imagem do painel">
+                <img src="assets/ambiente-rena.webp" width="720" height="480" alt="Painel com rena, estrelas e trenó" loading="lazy" decoding="async">
+                <span class="review-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </button>
+              <figcaption>Imagem ilustrativa do painel</figcaption>
+            </figure>
           </article>
           <article class="review-card">
             <div class="review-person"><img src="assets/cliente-5.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Rodrigo Silva</h3><p>Ceará</p></div></div>
             <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
             <blockquote>top de linha, muito bonito minha mãe amou o presente já colocou no quintal dela</blockquote>
+            <figure class="review-figure">
+              <button class="review-photo" data-review-photo type="button" aria-label="Ampliar imagem do painel">
+                <img src="assets/ambiente-sinos.webp" width="720" height="720" alt="Painel com sinos dourados e laço vermelho" loading="lazy" decoding="async">
+                <span class="review-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </button>
+              <figcaption>Imagem ilustrativa do painel</figcaption>
+            </figure>
           </article>
           <article class="review-card">
             <div class="review-person"><img src="assets/cliente-6.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Thiago Fontele</h3><p>Brasília</p></div></div>
@@ -279,14 +319,6 @@
             <blockquote>Comprei os 3 kits e instalei o aplicativo no celular, consigo colocar 1 cada desenho e eles quase se completam é muito top!</blockquote>
           </article>
         </div>
-        <section class="review-inspiration" aria-labelledby="review-inspiration-title">
-          <h3 id="review-inspiration-title">Ideias para o seu jardim</h3>
-          <p>Imagens ilustrativas do painel em ambientes externos.</p>
-          <div class="review-media">
-            <img src="assets/ambiente-rena.webp" width="720" height="480" loading="lazy" decoding="async" alt="Painel de Natal com rena e trenó em um jardim de casa brasileira">
-            <img src="assets/ambiente-sinos.webp" width="720" height="720" loading="lazy" decoding="async" alt="Painel de Natal com sinos dourados e laço vermelho em um jardim brasileiro">
-          </div>
-        </section>
       </div>
     </section>
 

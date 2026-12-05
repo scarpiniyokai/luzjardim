@@ -328,12 +328,43 @@
   }, { passive: true });
   stage.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
+  function openPhoto(src, description) {
+    lightboxImage.src = src;
+    lightboxImage.alt = description;
+    openDialog(lightbox);
+  }
+
   byId('zoom-button').addEventListener('click', () => {
     const photo = photos[activePhoto];
-    lightboxImage.src = `assets/${photo.file}.webp`;
-    lightboxImage.alt = photo.alt;
-    openDialog(lightbox);
+    openPhoto(`assets/${photo.file}.webp`, photo.alt);
   });
+
+  const reviewList = byId('review-list');
+  const reviewButtons = [...document.querySelectorAll('[data-review-step]')];
+
+  function updateReviewButtons() {
+    const maxScroll = reviewList.scrollWidth - reviewList.clientWidth;
+    reviewButtons[0].disabled = reviewList.scrollLeft < 2;
+    reviewButtons[1].disabled = maxScroll - reviewList.scrollLeft < 2;
+  }
+
+  reviewButtons.forEach((button) => button.addEventListener('click', () => {
+    const cardWidth = reviewList.firstElementChild.getBoundingClientRect().width;
+    const gap = Number.parseFloat(getComputedStyle(reviewList).columnGap) || 0;
+    const left = (cardWidth + gap) * Number(button.dataset.reviewStep);
+    reviewList.scrollBy({ left });
+  }));
+  reviewList.addEventListener('scroll', updateReviewButtons, { passive: true });
+  window.addEventListener('resize', updateReviewButtons);
+  updateReviewButtons();
+
+  reviewList.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-review-photo]');
+    if (!button) return;
+    const photo = button.querySelector('img');
+    openPhoto(photo.currentSrc || photo.src, photo.alt);
+  });
+
   byId('close-lightbox').addEventListener('click', () => closeDialog(lightbox));
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) closeDialog(lightbox);
