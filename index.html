@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="ofertas.js" defer></script>
   <script src="loja.js" defer></script>
+  <script src="roleta.js" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -33,6 +34,9 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5M7.5 4.5l9 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S3 15.3 3 8.8C3 4.3 8.1 3 12 7c3.9-4 9-2.7 9 1.8C21 15.3 12 21 12 21Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zm-1-4h18v4H3zm9 0v14M12 7c-1.5-4.5-5.7-5.5-5.7-2.4C6.3 7 10 7 12 7Zm0 0c1.5-4.5 5.7-5.5 5.7-2.4C17.7 7 14 7 12 7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   </svg>
 
@@ -85,10 +89,10 @@
       <div class="product-intro">
         <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Iluminação natalina externa</p>
         <h1 id="product-title">Painel de Natal LED <em>para Jardim</em></h1>
-        <p class="rating">
+        <a class="rating" href="#avaliacoes">
           <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
           <strong>+352 avaliações</strong>
-        </p>
+        </a>
       </div>
       <div class="gallery" aria-label="Fotos do painel de Natal">
         <div class="gallery-stage" id="gallery-stage">
@@ -106,6 +110,7 @@
           <button type="button" data-photo="1" aria-label="Boneco de neve" aria-pressed="false"><img src="assets/neve-mini.webp" width="160" height="135" alt=""></button>
           <button type="button" data-photo="2" aria-label="Papai Noel" aria-pressed="false"><img src="assets/papai-noel-mini.webp" width="160" height="107" alt=""></button>
           <button type="button" data-photo="3" aria-label="Árvore de Natal" aria-pressed="false"><img src="assets/arvore-de-natal-mini.webp" width="160" height="160" alt=""></button>
+          <button type="button" data-photo="4" aria-label="Recursos do painel" aria-pressed="false"><img src="assets/painel-recursos-mini.webp" width="160" height="160" alt=""></button>
         </div>
         <span id="gallery-status" class="visually-hidden" aria-live="polite"></span>
       </div>
@@ -116,6 +121,7 @@
         <div class="price-block" aria-live="polite">
           <p class="price-anchor">De <s id="headline-anchor">R$ 205,59</s></p>
           <div class="price-line"><strong id="headline-price">R$ 39,90</strong><span><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg> no Pix</span></div>
+          <p class="installment"><span id="installment-price">3x de R$ 68,53</span> <small>· Simulação sobre o preço normal. Promoção fora do parcelamento.</small></p>
         </div>
         <fieldset id="offer-selector" class="offers">
           <legend>Escolha seu kit</legend>
@@ -141,17 +147,17 @@
           <button class="secondary-button" type="button" data-add><svg class="icon"><use href="#i-bag"/></svg> Adicionar ao carrinho</button>
         </div>
         <div class="payments">
-          <div class="payment-marks" role="group" aria-label="Pix disponível. Cartões e boleto indisponíveis para esta oferta.">
+          <div class="payment-marks" role="group" aria-label="Pix e boleto disponíveis no checkout. Condições do cartão sob consulta.">
             <span class="payment-tile payment-pix" role="img" aria-label="Pix disponível"><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg></span>
-            <span class="payment-tile" role="img" aria-label="Mastercard indisponível"><span class="payment-mark mastercard"></span></span>
-            <span class="payment-tile" role="img" aria-label="Visa indisponível"><span class="payment-mark visa"></span></span>
-            <span class="payment-tile" role="img" aria-label="American Express indisponível"><span class="payment-mark amex"></span></span>
-            <span class="payment-tile" role="img" aria-label="Diners Club indisponível"><span class="payment-mark diners"></span></span>
-            <span class="payment-tile" role="img" aria-label="Discover indisponível"><span class="payment-mark discover"></span></span>
-            <span class="payment-tile" role="img" aria-label="Elo indisponível"><span class="payment-mark elo"></span></span>
-            <span class="payment-tile" role="img" aria-label="Boleto indisponível"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
+            <span class="payment-tile" role="img" aria-label="Mastercard · condições sob consulta"><span class="payment-mark mastercard"></span></span>
+            <span class="payment-tile" role="img" aria-label="Visa · condições sob consulta"><span class="payment-mark visa"></span></span>
+            <span class="payment-tile" role="img" aria-label="American Express · condições sob consulta"><span class="payment-mark amex"></span></span>
+            <span class="payment-tile" role="img" aria-label="Diners Club · condições sob consulta"><span class="payment-mark diners"></span></span>
+            <span class="payment-tile" role="img" aria-label="Discover · condições sob consulta"><span class="payment-mark discover"></span></span>
+            <span class="payment-tile" role="img" aria-label="Elo · condições sob consulta"><span class="payment-mark elo"></span></span>
+            <span class="payment-tile payment-boleto" role="img" aria-label="Boleto disponível no checkout"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
           </div>
-          <p>Oferta exclusiva no Pix</p>
+          <p>Pix e boleto no checkout</p>
         </div>
 
         <div class="delivery-quote" id="entrega">
@@ -168,20 +174,27 @@
             <legend id="shipping-legend">Opções de entrega</legend>
             <label class="shipping-option">
               <input type="radio" name="shipping" value="pac" checked>
-              <span><strong>PAC</strong><small>4 a 7 dias úteis</small></span>
+              <span><strong class="shipping-mark shipping-pac"><span class="visually-hidden">PAC</span></strong><small>4 a 7 dias úteis</small></span>
               <strong>Grátis</strong>
             </label>
             <label class="shipping-option">
               <input type="radio" name="shipping" value="sedex">
-              <span><strong>SEDEX</strong><small>3 a 5 dias úteis</small></span>
-              <strong>R$ 22,90</strong>
+              <span><strong class="shipping-mark shipping-sedex"><span class="visually-hidden">SEDEX</span></strong><small>3 a 5 dias úteis</small></span>
+              <strong id="sedex-quote-price">R$ 22,90</strong>
             </label>
             <p class="shipping-help">Confirme a modalidade no checkout.</p>
           </fieldset>
+          <p class="shipping-perk" id="shipping-perk" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="shipping-perk-text">SEDEX grátis aplicado.</span></p>
           <p id="shipping-status" class="visually-hidden" role="status"></p>
         </div>
       </div>
     </section>
+
+    <div class="container service-seals" aria-label="Benefícios da loja">
+      <div><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><strong>30 dias de garantia</strong></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>Entrega protegida</strong></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><strong>Frete grátis via PAC</strong></div>
+    </div>
 
     <section class="feature-band" aria-label="Recursos do painel">
       <div class="container features">
@@ -198,15 +211,15 @@
       <p class="section-description">Escolha entre mais de 50 cenas prontas ou crie um desenho no aplicativo para deixar a decoração com a sua cara.</p>
       <div class="scenes">
         <figure>
-          <img src="assets/treno-no-jardim.webp" width="840" height="840" loading="lazy" decoding="async" alt="Trenó do Papai Noel e renas em luzes douradas num painel instalado no jardim">
+          <img src="assets/ambiente-treno.webp" width="720" height="720" loading="lazy" decoding="async" alt="Trenó do Papai Noel e renas em luzes douradas num painel instalado no jardim">
           <figcaption>Trenó do Papai Noel</figcaption>
         </figure>
         <figure>
-          <img src="assets/noite-de-natal.webp" width="840" height="840" loading="lazy" decoding="async" alt="Painel com boneco de neve e ajudante do Papai Noel">
+          <img src="assets/ambiente-neve.webp" width="720" height="720" loading="lazy" decoding="async" alt="Painel com boneco de neve e ajudante do Papai Noel">
           <figcaption>Boneco de neve</figcaption>
         </figure>
         <figure>
-          <img src="assets/arvore-de-natal.webp" width="840" height="840" loading="lazy" decoding="async" alt="Árvore de Natal em LED com presentes no jardim ao anoitecer">
+          <img src="assets/ambiente-arvore.webp" width="720" height="720" loading="lazy" decoding="async" alt="Árvore de Natal em LED com presentes no jardim ao anoitecer">
           <figcaption>Árvore e presentes</figcaption>
         </figure>
       </div>
@@ -225,6 +238,58 @@
       </div>
     </section>
 
+    <section class="reviews" id="avaliacoes" aria-labelledby="review-title">
+      <div class="container">
+        <h2 id="review-title">Quem já iluminou <em>o Natal</em></h2>
+        <p class="review-subtitle">Avaliações de clientes</p>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-1.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Laura M.</h3><p>Salvador, BA</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>Muitooo lindo, chegou tudo certinho comprei logo 2 pra enfeitar o quintal</blockquote>
+          </article>
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-2.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Slvio Catarino</h3><p>São Paulo, SP</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>bem bonito da pra trocar os desenhos pelo celular gostei demais ficou muito bonito no jardim</blockquote>
+          </article>
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-3.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Rogério Souza</h3><p>Curitiba</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>Nossa muito top os vizinhos ficaram perguntando aonde eu comprei kkkkkkkk recomendo 100% chego rapidinho!</blockquote>
+          </article>
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-4.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Ana Santos</h3><p>Rio de Janeiro</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>Muito lindo chego muito rapido, amei demais comprei logo os 3 e ja dei de presente também!!!</blockquote>
+          </article>
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-5.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Rodrigo Silva</h3><p>Ceará</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>top de linha, muito bonito minha mãe amou o presente já colocou no quintal dela</blockquote>
+          </article>
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-6.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Thiago Fontele</h3><p>Brasília</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>Achei que ia demorar pra chegar mas com o frete de 3 dias chegou rapidinho muito bonito vou comprar mais</blockquote>
+          </article>
+          <article class="review-card">
+            <div class="review-person"><img src="assets/cliente-7.webp" width="84" height="84" alt="" loading="lazy" decoding="async"><div><h3>Keila Rossi</h3><p>Uberlândia</p></div></div>
+            <span class="rating-stars" role="img" aria-label="5 estrelas">★★★★★</span>
+            <blockquote>Comprei os 3 kits e instalei o aplicativo no celular, consigo colocar 1 cada desenho e eles quase se completam é muito top!</blockquote>
+          </article>
+        </div>
+        <section class="review-inspiration" aria-labelledby="review-inspiration-title">
+          <h3 id="review-inspiration-title">Ideias para o seu jardim</h3>
+          <p>Imagens ilustrativas do painel em ambientes externos.</p>
+          <div class="review-media">
+            <img src="assets/ambiente-rena.webp" width="720" height="480" loading="lazy" decoding="async" alt="Painel de Natal com rena e trenó em um jardim de casa brasileira">
+            <img src="assets/ambiente-sinos.webp" width="720" height="720" loading="lazy" decoding="async" alt="Painel de Natal com sinos dourados e laço vermelho em um jardim brasileiro">
+          </div>
+        </section>
+      </div>
+    </section>
+
     <section class="container faq" id="perguntas" aria-labelledby="faq-title">
       <div>
         <p class="eyebrow"><svg class="icon"><use href="#i-star"/></svg> Antes de comprar</p>
@@ -235,7 +300,7 @@
         <details><summary>Como monto o painel?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Posicione as duas hastes para sustentar o painel no espaço escolhido. Em seguida, ligue o painel e selecione a cena no aplicativo ou no controle remoto.</p></details>
         <details><summary>Posso mudar os desenhos?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Sim. O aplicativo tem mais de 50 cenas natalinas prontas e permite criar desenhos ou usar suas próprias imagens.</p></details>
         <details><summary>Como consulto o prazo de entrega?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Informe seu CEP no simulador acima. O PAC é grátis, com prazo de 4 a 7 dias úteis. O SEDEX custa R$ 22,90, com prazo de 3 a 5 dias úteis. Confirme a modalidade no checkout.</p></details>
-        <details><summary>Quais formas de pagamento estão disponíveis?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Os preços promocionais de todos os kits são exclusivos para pagamento via Pix no checkout.</p></details>
+        <details><summary>Quais formas de pagamento estão disponíveis?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Você pode pagar pelo Pix ou boleto no checkout. O preço promocional informado na página é para Pix. A simulação em parcelas usa o preço normal do kit.</p></details>
       </div>
     </section>
   </main>
@@ -249,26 +314,25 @@
         </div>
         <nav aria-label="Navegação do rodapé">
           <h2>Informações</h2>
-          <a href="#produto">Ver o produto</a><a href="#entrega">Envio e prazos</a><a href="#perguntas">Dúvidas frequentes</a><a id="support-link" hidden>Atendimento</a>
+          <a href="#produto">Ver o produto</a><a href="#entrega">Envio e prazos</a><a href="#perguntas">Dúvidas frequentes</a>
         </nav>
         <div class="footer-payments">
           <h2>Pagamento</h2>
-          <div class="payment-marks" role="group" aria-label="Pix disponível. Cartões e boleto indisponíveis para esta oferta.">
+          <div class="payment-marks" role="group" aria-label="Pix e boleto disponíveis no checkout. Condições do cartão sob consulta.">
             <span class="payment-tile payment-pix" role="img" aria-label="Pix disponível"><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg></span>
-            <span class="payment-tile" role="img" aria-label="Mastercard indisponível"><span class="payment-mark mastercard"></span></span>
-            <span class="payment-tile" role="img" aria-label="Visa indisponível"><span class="payment-mark visa"></span></span>
-            <span class="payment-tile" role="img" aria-label="American Express indisponível"><span class="payment-mark amex"></span></span>
-            <span class="payment-tile" role="img" aria-label="Diners Club indisponível"><span class="payment-mark diners"></span></span>
-            <span class="payment-tile" role="img" aria-label="Discover indisponível"><span class="payment-mark discover"></span></span>
-            <span class="payment-tile" role="img" aria-label="Elo indisponível"><span class="payment-mark elo"></span></span>
-            <span class="payment-tile" role="img" aria-label="Boleto indisponível"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
+            <span class="payment-tile" role="img" aria-label="Mastercard · condições sob consulta"><span class="payment-mark mastercard"></span></span>
+            <span class="payment-tile" role="img" aria-label="Visa · condições sob consulta"><span class="payment-mark visa"></span></span>
+            <span class="payment-tile" role="img" aria-label="American Express · condições sob consulta"><span class="payment-mark amex"></span></span>
+            <span class="payment-tile" role="img" aria-label="Diners Club · condições sob consulta"><span class="payment-mark diners"></span></span>
+            <span class="payment-tile" role="img" aria-label="Discover · condições sob consulta"><span class="payment-mark discover"></span></span>
+            <span class="payment-tile" role="img" aria-label="Elo · condições sob consulta"><span class="payment-mark elo"></span></span>
+            <span class="payment-tile payment-boleto" role="img" aria-label="Boleto disponível no checkout"><svg class="icon" aria-hidden="true"><use href="#i-barcode"/></svg></span>
           </div>
-          <p>Oferta disponível via Pix.</p>
+          <p>Pix e boleto disponíveis no checkout.</p>
         </div>
         <div class="footer-security">
           <h2>Segurança</h2>
-          <p><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Conexão protegida por HTTPS</p>
-          <a href="https://transparencyreport.google.com/safe-browsing/search?url=luzjardim.vercel.app&amp;hl=pt_BR" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Consultar no Google Safe Browsing <span aria-hidden="true">↗</span></a>
+          <div class="security-seal"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>Conexão HTTPS</strong><small>Navegação criptografada</small></span></div>
         </div>
       </div>
       <div class="footer-bottom"><small>© 2026 Luz de Jardim</small></div>
@@ -290,6 +354,7 @@
         <a href="#produto"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Produto <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
         <a href="#inspiracao"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Inspiração <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
         <a href="#entrega"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Frete e entrega <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        <a href="#avaliacoes"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Avaliações <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
         <a href="#perguntas"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Dúvidas frequentes <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
       </nav>
     </div>
@@ -319,7 +384,7 @@
             <div id="cart-delivery-prompt"><p>PAC grátis em 4 a 7 dias úteis.</p><button class="cart-cep-button" id="cart-cep-button" type="button">Calcular pelo CEP</button></div>
             <div id="cart-delivery-option" hidden>
               <label class="visually-hidden" for="cart-shipping">Modalidade de entrega</label>
-              <select id="cart-shipping"><option value="pac">PAC grátis · 4 a 7 dias úteis</option><option value="sedex">SEDEX R$ 22,90 · 3 a 5 dias úteis</option></select>
+              <select id="cart-shipping"><option value="pac">PAC grátis · 4 a 7 dias úteis</option><option id="cart-sedex-option" value="sedex">SEDEX R$ 22,90 · 3 a 5 dias úteis</option></select>
               <p class="shipping-help">Confirme a modalidade no checkout.</p>
             </div>
           </div>
@@ -328,12 +393,43 @@
           <div><span>Subtotal</span><span id="cart-subtotal"></span></div>
           <div><span>Proteção de entrega</span><strong>Grátis</strong></div>
           <div><span id="cart-shipping-label">Frete via PAC</span><strong id="cart-shipping-price">Grátis</strong></div>
-          <div class="cart-grand"><strong>Total no Pix</strong><strong id="cart-total"></strong></div>
+          <div class="cart-grand"><strong>Total na oferta</strong><strong id="cart-total"></strong></div>
         </div>
         <p class="cart-notice" id="cart-notice" hidden>O pagamento deste kit ainda não está disponível.</p>
-        <a class="primary-button" id="checkout-link" aria-disabled="true"><svg class="icon"><use href="#i-pix"/></svg> Finalizar com Pix <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <p class="cart-external"><svg class="icon"><use href="#i-lock"/></svg> Pagamento no checkout da loja</p>
+        <a class="primary-button" id="checkout-link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Finalizar pedido <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <p class="cart-external"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Pix ou boleto no checkout da loja</p>
         <button type="button" class="continue-button" data-close-cart>Continuar comprando</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="wheel-dialog" id="wheel-dialog" aria-labelledby="wheel-title">
+    <div class="wheel-panel">
+      <button id="close-wheel" type="button" class="icon-button" aria-label="Voltar à loja"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p id="wheel-preview" class="wheel-preview" hidden>Prévia da campanha</p>
+      <div class="wheel-invite" id="wheel-invite">
+        <p class="wheel-kicker">Presente de Natal</p>
+        <h2 id="wheel-title">Gire para revelar<br>seu presente.</h2>
+        <p class="wheel-disclosure" id="wheel-disclosure">Todo giro libera o mesmo benefício.</p>
+      </div>
+      <div class="wheel-stage" aria-hidden="true">
+        <span class="wheel-pointer"></span>
+        <div class="wheel-disc" id="wheel-disc">
+          <span style="--angle:0deg">SEDEX<br>grátis</span>
+          <span style="--angle:60deg">❇</span>
+          <span style="--angle:120deg">✦</span>
+          <span style="--angle:180deg">❇</span>
+          <span style="--angle:240deg">✦</span>
+          <span style="--angle:300deg">❇</span>
+        </div>
+        <span class="wheel-hub"><svg class="icon"><use href="#i-gift"/></svg></span>
+        <span class="wheel-confetti" id="wheel-confetti"></span>
+      </div>
+      <button class="primary-button wheel-button" id="spin-wheel" type="button"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> Girar roleta</button>
+      <div class="wheel-result" id="wheel-result" aria-live="polite" hidden>
+        <strong>SEDEX grátis!</strong>
+        <p id="wheel-result-copy">Entrega em 3 a 5 dias úteis. O SEDEX foi selecionado para você.</p>
+        <button class="primary-button wheel-button" id="keep-wheel" type="button">Ver entrega <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </dialog>

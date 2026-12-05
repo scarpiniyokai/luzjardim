@@ -29,6 +29,50 @@
   const shippingInputs = [...shippingResults.querySelectorAll('input[name="shipping"]')];
   let shippingMode = 'pac';
   let quotedCep = '';
+  let freeExpress = false;
+
+  const dialogs = [...document.querySelectorAll('dialog')];
+  const dialogStateKey = 'lojaDialog';
+  let afterBack = null;
+  let closingDialog = false;
+
+  if (history.state?.[dialogStateKey]) {
+    history.replaceState(null, '');
+  }
+
+  function openDialog(dialog) {
+    if (closingDialog || dialogs.some((layer) => layer.open)) return false;
+    dialog.showModal();
+    history.pushState({ ...history.state, [dialogStateKey]: dialog.id }, '');
+    return true;
+  }
+
+  function closeDialog(dialog, then) {
+    if (!dialog.open) return;
+    dialog.close();
+    if (history.state?.[dialogStateKey] === dialog.id) {
+      closingDialog = true;
+      afterBack = then;
+      history.back();
+    } else {
+      then?.();
+    }
+  }
+
+  window.addEventListener('popstate', (event) => {
+    const selectedDialog = dialogs.find((layer) => layer.id === event.state?.[dialogStateKey]);
+    dialogs.forEach((layer) => { if (layer !== selectedDialog && layer.open) layer.close(); });
+    if (selectedDialog && !selectedDialog.open) selectedDialog.showModal();
+    const next = afterBack;
+    closingDialog = false;
+    afterBack = null;
+    next?.();
+  });
+
+  dialogs.forEach((dialog) => dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDialog(dialog);
+  }));
 
   function savedKit() {
     try {
@@ -41,21 +85,27 @@
 
   let cartQuantity = savedKit();
 
-  function checkoutFor(quantity) {
+  function checkoutUrl(value) {
     try {
-      const url = new URL(config.checkout[quantity]);
-      if (url.protocol !== 'https:' || url.username || url.password) return null;
-
-      const campaign = new URLSearchParams(location.search);
-      for (const name of campaignParams) {
-        if (campaign.has(name) && !url.searchParams.has(name)) {
-          url.searchParams.set(name, campaign.get(name));
-        }
-      }
-      return url.href;
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
     } catch {
       return null;
     }
+  }
+
+  function checkoutFor(quantity) {
+    const links = freeExpress && shippingMode === 'sedex' ? config.checkoutSedexGratis : config.checkout;
+    const url = checkoutUrl(links?.[quantity]);
+    if (!url) return null;
+
+    const campaign = new URLSearchParams(location.search);
+    for (const name of campaignParams) {
+      if (campaign.has(name) && !url.searchParams.has(name)) {
+        url.searchParams.set(name, campaign.get(name));
+      }
+    }
+    return url.href;
   }
 
   function selectOffer(quantity) {
@@ -63,7 +113,9 @@
     choice.checked = true;
     const currentPrice = formatPrice(offers.get(quantity));
     byId('headline-price').textContent = currentPrice;
-    byId('headline-anchor').textContent = formatPrice(regularUnitPrice * quantity);
+    const regularPrice = regularUnitPrice * quantity;
+    byId('headline-anchor').textContent = formatPrice(regularPrice);
+    byId('installment-price').textContent = `3x de ${formatPrice(regularPrice / 3)}`;
     byId('mobile-price').textContent = currentPrice;
   }
 
@@ -83,8 +135,8 @@
     const productPrice = offers.get(cartQuantity);
     const delivery = shipping.get(shippingMode);
     cartShipping.value = shippingMode;
-    byId('cart-delivery-prompt').hidden = Boolean(quotedCep);
-    byId('cart-delivery-option').hidden = !quotedCep;
+    byId('cart-delivery-prompt').hidden = Boolean(quotedCep || freeExpress);
+    byId('cart-delivery-option').hidden = !quotedCep && !freeExpress;
     byId('cart-shipping-label').textContent = `Frete via ${delivery.name}`;
     byId('cart-shipping-price').textContent = delivery.price ? formatPrice(delivery.price) : 'Grátis';
     byId('cart-subtotal').textContent = formatPrice(productPrice);
@@ -121,7 +173,7 @@
       quotedCep = '';
       shippingResults.hidden = true;
       shippingStatus.textContent = '';
-      selectShipping('pac');
+      selectShipping(freeExpress ? 'sedex' : 'pac');
     }
   });
 
@@ -138,16 +190,17 @@
     shippingCep.value = quotedCep;
     byId('shipping-legend').textContent = `Opções para o CEP ${quotedCep}`;
     shippingResults.hidden = false;
-    shippingStatus.textContent = 'PAC grátis de 4 a 7 dias úteis ou SEDEX a 22 reais e 90 centavos de 3 a 5 dias úteis.';
+    shippingStatus.textContent = `PAC grátis de 4 a 7 dias úteis ou SEDEX ${freeExpress ? 'grátis' : 'a 22 reais e 90 centavos'} de 3 a 5 dias úteis.`;
     renderCart();
   });
 
   shippingInputs.forEach((input) => input.addEventListener('change', () => selectShipping(input.value)));
   cartShipping.addEventListener('change', () => selectShipping(cartShipping.value));
   byId('cart-cep-button').addEventListener('click', () => {
-    cart.close();
-    shippingCep.focus();
-    byId('entrega').scrollIntoView({ block: 'center' });
+    closeDialog(cart, () => {
+      shippingCep.focus({ preventScroll: true });
+      byId('entrega').scrollIntoView({ block: 'center' });
+    });
   });
 
   function setCart(quantity) {
@@ -162,7 +215,7 @@
   }
 
   function openCart() {
-    if (!cart.open) cart.showModal();
+    openDialog(cart);
   }
 
   function addSelectedKit(skipCart) {
@@ -179,7 +232,7 @@
   document.querySelector('[data-open-cart]').addEventListener('click', openCart);
   document.querySelector('[data-add]').addEventListener('click', () => addSelectedKit(false));
   document.querySelector('[data-buy]').addEventListener('click', () => addSelectedKit(true));
-  document.querySelectorAll('[data-close-cart]').forEach((button) => button.addEventListener('click', () => cart.close()));
+  document.querySelectorAll('[data-close-cart]').forEach((button) => button.addEventListener('click', () => closeDialog(cart)));
 
   cartKit.addEventListener('change', () => {
     const quantity = Number(cartKit.value);
@@ -192,23 +245,18 @@
     byId('cart-empty').querySelector('button').focus();
   });
   cart.addEventListener('click', (event) => {
-    if (event.target === cart) cart.close();
+    if (event.target === cart) closeDialog(cart);
   });
 
   if (cartQuantity) selectOffer(cartQuantity);
   renderCart();
-
-  if (config.atendimento && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.atendimento)) {
-    const support = byId('support-link');
-    support.href = `mailto:${config.atendimento}`;
-    support.hidden = false;
-  }
 
   const photos = [
     { file: 'treno', label: 'Trenó e renas', alt: 'Painel LED com trenó e renas iluminando a frente de uma casa', mobile: 'treno-mobile' },
     { file: 'neve', label: 'Boneco de neve', alt: 'Painel LED de boneco de neve e ajudante do Papai Noel' },
     { file: 'papai-noel', label: 'Papai Noel', alt: 'Papai Noel em LED, com uma caixa e um saco de presentes', contain: true },
     { file: 'arvore-de-natal', label: 'Árvore de Natal', alt: 'Painel LED com árvore de Natal e presentes montado no jardim' },
+    { file: 'painel-recursos', label: 'Recursos do painel', alt: 'Cenas personalizáveis, controle remoto incluso, energia solar, controle pelo app e uso em áreas externas', contain: true },
   ];
   const stage = byId('gallery-stage');
   const fullImage = byId('gallery-image');
@@ -253,11 +301,11 @@
     const photo = photos[activePhoto];
     lightboxImage.src = `assets/${photo.file}.webp`;
     lightboxImage.alt = photo.alt;
-    lightbox.showModal();
+    openDialog(lightbox);
   });
-  byId('close-lightbox').addEventListener('click', () => lightbox.close());
+  byId('close-lightbox').addEventListener('click', () => closeDialog(lightbox));
   lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) lightbox.close();
+    if (event.target === lightbox) closeDialog(lightbox);
   });
 
   const countdown = byId('christmas-countdown');
@@ -295,17 +343,37 @@
   const menuButton = byId('menu-button');
   const menuDrawer = byId('menu-drawer');
   menuButton.addEventListener('click', () => {
-    menuDrawer.showModal();
-    menuButton.setAttribute('aria-expanded', 'true');
+    if (openDialog(menuDrawer)) menuButton.setAttribute('aria-expanded', 'true');
   });
   menuDrawer.addEventListener('click', (event) => {
-    if (event.target === menuDrawer || event.target.closest('[data-close-menu], a')) {
-      menuDrawer.close();
+    const target = event.target;
+    const link = target.closest('.menu-nav a');
+    if (link) {
+      event.preventDefault();
+      closeDialog(menuDrawer, () => { location.hash = link.hash; });
+    } else if (target === menuDrawer || target.closest('[data-close-menu]')) {
+      closeDialog(menuDrawer);
     }
   });
   menuDrawer.addEventListener('close', () => {
     menuButton.setAttribute('aria-expanded', 'false');
   });
+
+  window.LUZ_DE_JARDIM_OFERTA = {
+    openDialog,
+    closeDialog,
+    freeExpressEnabled: Boolean(config.checkoutSedexGratis) &&
+      [...offers.keys()].every((kit) => checkoutUrl(config.checkoutSedexGratis[kit])),
+    applyFreeExpress(preview) {
+      freeExpress = true;
+      shipping.get('sedex').price = 0;
+      byId('sedex-quote-price').textContent = 'Grátis';
+      byId('cart-sedex-option').textContent = 'SEDEX grátis · 3 a 5 dias úteis';
+      byId('shipping-perk').hidden = false;
+      if (preview) byId('shipping-perk-text').textContent = 'Prévia da entrega com SEDEX grátis.';
+      selectShipping('sedex');
+    },
+  };
 
   const stickyBar = byId('mobile-buy');
   const cta = byId('shop-actions');
