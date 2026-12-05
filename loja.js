@@ -292,6 +292,15 @@
     }, 1000);
   }
 
+  const promoTicker = byId('promo-ticker');
+  const promoToggle = byId('promo-toggle');
+  promoToggle.addEventListener('click', () => {
+    const paused = promoTicker.classList.toggle('promo-paused');
+    promoToggle.setAttribute('aria-pressed', String(paused));
+    promoToggle.setAttribute('aria-label', paused ? 'Retomar a faixa de ofertas' : 'Pausar a faixa de ofertas');
+    byId('promo-toggle-icon').setAttribute('href', paused ? '#i-play' : '#i-pause');
+  });
+
   const stickyBar = byId('mobile-buy');
   const cta = byId('shop-actions');
   if ('IntersectionObserver' in window) {
