@@ -74,11 +74,5 @@
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) offer.closeDialog(dialog);
   });
-  document.getElementById('keep-wheel').addEventListener('click', () => {
-    offer.closeDialog(dialog, () => {
-      const actions = document.getElementById('shop-actions');
-      actions.querySelector('[data-buy]').focus({ preventScroll: true });
-      requestAnimationFrame(() => actions.scrollIntoView({ block: 'start' }));
-    });
-  });
+  document.getElementById('keep-wheel').addEventListener('click', () => offer.closeDialog(dialog));
 })();
