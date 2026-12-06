@@ -165,10 +165,7 @@
         </div>
 
         <div class="delivery-quote" id="entrega">
-          <div class="delivery-heading">
-            <label for="shipping-cep"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Calcule a entrega pelo CEP</label>
-            <span>PAC grátis</span>
-          </div>
+          <label class="delivery-heading" for="shipping-cep"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Calcule a entrega pelo CEP</label>
           <form id="shipping-form" class="shipping-form" novalidate>
             <input id="shipping-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" aria-describedby="shipping-error" required>
             <button class="secondary-button" type="submit">Calcular</button>
@@ -178,12 +175,12 @@
             <legend id="shipping-legend">Opções de entrega</legend>
             <label class="shipping-option">
               <input type="radio" name="shipping" value="pac" checked>
-              <span><strong class="shipping-mark shipping-pac"><span class="visually-hidden">PAC</span></strong><small>5 a 7 dias úteis</small></span>
+              <span class="shipping-service"><img src="assets/pac.svg" width="545" height="125" alt="PAC"><small>5 a 7 dias úteis</small></span>
               <strong>Grátis</strong>
             </label>
             <label class="shipping-option">
               <input type="radio" name="shipping" value="sedex">
-              <span><strong class="shipping-mark shipping-sedex"><span class="visually-hidden">SEDEX</span></strong><small>3 a 5 dias úteis</small></span>
+              <span class="shipping-service"><img src="assets/sedex.svg" width="503" height="114" alt="SEDEX"><small>3 a 5 dias úteis</small></span>
               <strong id="sedex-quote-price">R$ 22,90</strong>
             </label>
             <p class="shipping-help">Confirme a modalidade no checkout.</p>
