@@ -74,8 +74,9 @@
   });
   document.getElementById('keep-wheel').addEventListener('click', () => {
     offer.closeDialog(dialog, () => {
-      document.getElementById('entrega').scrollIntoView({ block: 'center' });
-      document.getElementById('shipping-cep').focus({ preventScroll: true });
+      const actions = document.getElementById('shop-actions');
+      actions.querySelector('[data-buy]').focus({ preventScroll: true });
+      requestAnimationFrame(() => actions.scrollIntoView({ block: 'start' }));
     });
   });
 })();
