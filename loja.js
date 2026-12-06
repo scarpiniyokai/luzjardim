@@ -292,6 +292,7 @@
     { file: 'papai-noel', label: 'Papai Noel', alt: 'Papai Noel em LED, com uma caixa e um saco de presentes' },
     { file: 'arvore-de-natal', label: 'Árvore de Natal', alt: 'Painel LED com árvore de Natal e presentes montado no jardim' },
     { file: 'painel-recursos', label: 'Recursos do painel', alt: 'Cenas personalizáveis, controle remoto incluso, energia solar, controle pelo app e uso em áreas externas' },
+    { file: 'conteudo-do-kit', label: 'O que vem no kit', alt: 'Painel de Natal LED com duas hastes, controle remoto e manual de instruções. Demonstração do aplicativo em um celular que não acompanha o kit.' },
   ];
   const stage = byId('gallery-stage');
   const fullImage = byId('gallery-image');
@@ -315,6 +316,7 @@
     mobileSource.srcset = `assets/${photo.mobile || photo.file}.webp`;
     fullImage.src = `assets/${photo.file}.webp`;
     fullImage.alt = photo.alt;
+    stage.classList.toggle('gallery-kit', photo.file === 'conteudo-do-kit');
     byId('photo-label').textContent = photo.label;
     byId('photo-count').textContent = `${activePhoto + 1} / ${photos.length}`;
     byId('gallery-status').textContent = `${activePhoto + 1} de ${photos.length}. ${photo.label}.`;
