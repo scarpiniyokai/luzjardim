@@ -4,7 +4,7 @@
   const offer = window.LUZ_DE_JARDIM_OFERTA;
   const query = new URLSearchParams(location.search);
   const preview = query.get('previa-roleta') === '1';
-  if (!offer || (!offer.expressKits.length && !preview)) return;
+  if (!offer) return;
 
   const dialog = document.getElementById('wheel-dialog');
   const spin = document.getElementById('spin-wheel');
@@ -21,16 +21,18 @@
     document.getElementById('wheel-preview').hidden = false;
     document.getElementById('wheel-result-copy').textContent =
       'Prévia do benefício. O prazo de entrega é estimado.';
-  } else if (offer.expressKits.length === 1) {
-    const quantity = offer.expressKits[0];
-    const kit = quantity === 1 ? '1 painel' : `${quantity} painéis`;
-    document.getElementById('wheel-result-copy').textContent =
-      `Benefício aplicado ao kit com ${kit}. Prazo estimado de entrega.`;
   }
 
-  const timer = setInterval(() => {
-    if (document.visibilityState === 'visible' && offer.openDialog(dialog)) clearInterval(timer);
-  }, 5000);
+  let scrollOrigin = Math.max(0, window.scrollY);
+  function openAfterScroll() {
+    const scrollY = Math.max(0, window.scrollY);
+    scrollOrigin = Math.min(scrollOrigin, scrollY);
+    if (scrollY - scrollOrigin < 64 || document.visibilityState !== 'visible') return;
+    if (offer.openDialog(dialog)) window.removeEventListener('scroll', openAfterScroll);
+  }
+
+  window.addEventListener('pageshow', () => { scrollOrigin = Math.max(0, window.scrollY); }, { once: true });
+  window.addEventListener('scroll', openAfterScroll, { passive: true });
 
   function revealPrize() {
     offer.applyFreeExpress(preview);

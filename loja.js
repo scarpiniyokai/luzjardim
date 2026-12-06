@@ -109,14 +109,10 @@
     }
   });
 
-  function expressApplies(quantity) {
-    return freeExpress && (previewExpress || expressKits.includes(quantity));
-  }
-
   function expressPrice(quantity) {
     const includedInCheckout = expressKits.includes(quantity) &&
       checkoutUrl(config.checkout?.[quantity])?.href === checkoutUrl(config.checkoutSedexGratis[quantity]).href;
-    return expressApplies(quantity) || includedInCheckout ? 0 : shipping.get('sedex').price;
+    return freeExpress || includedInCheckout ? 0 : shipping.get('sedex').price;
   }
 
   function selectedKit() {
@@ -124,14 +120,13 @@
   }
 
   function updateExpressQuote(quantity) {
-    const eligible = expressApplies(quantity);
     const price = expressPrice(quantity);
     byId('sedex-quote-price').textContent = price ? formatPrice(price) : 'Grátis';
-    byId('shipping-perk').hidden = !eligible;
+    byId('shipping-perk').hidden = !freeExpress;
   }
 
-  function checkoutFor(quantity) {
-    const redeem = shippingMode === 'sedex' && expressApplies(quantity);
+  function checkoutFor(quantity, deliveryMode) {
+    const redeem = deliveryMode === 'sedex' && freeExpress;
     if (redeem && previewExpress) return null;
     const links = redeem ? config.checkoutSedexGratis : config.checkout;
     const url = checkoutUrl(links?.[quantity]);
@@ -168,24 +163,25 @@
     );
     byId('cart-empty').hidden = hasKit;
     byId('cart-content').hidden = !hasKit;
+    byId('cart-title').textContent = hasKit ? 'Resumo do pedido' : 'Seu carrinho';
     if (!hasKit) return;
 
     cartKit.value = String(cartQuantity);
     const productPrice = offers.get(cartQuantity);
-    const eligible = expressApplies(cartQuantity);
-    const selectedMode = quotedCep || eligible ? shippingMode : 'pac';
+    const canSelectDelivery = Boolean(quotedCep || freeExpress);
+    const selectedMode = canSelectDelivery ? shippingMode : 'pac';
     const delivery = shipping.get(selectedMode);
     const sedexPrice = expressPrice(cartQuantity);
     const shippingPrice = selectedMode === 'sedex' ? sedexPrice : delivery.price;
     cartShipping.value = selectedMode;
     byId('cart-sedex-option').textContent = `SEDEX ${sedexPrice ? formatPrice(sedexPrice) : 'grátis'} · 3 a 5 dias úteis`;
-    byId('cart-delivery-prompt').hidden = Boolean(quotedCep || eligible);
-    byId('cart-delivery-option').hidden = !quotedCep && !eligible;
+    byId('cart-delivery-prompt').hidden = canSelectDelivery;
+    byId('cart-delivery-option').hidden = !canSelectDelivery;
     byId('cart-shipping-label').textContent = `Frete via ${delivery.name}`;
     byId('cart-shipping-price').textContent = shippingPrice ? formatPrice(shippingPrice) : 'Grátis';
     byId('cart-subtotal').textContent = formatPrice(productPrice);
     byId('cart-total').textContent = formatPrice(productPrice + shippingPrice);
-    const url = checkoutFor(cartQuantity);
+    const url = checkoutFor(cartQuantity, selectedMode);
     if (url) {
       checkoutLink.href = url;
       checkoutLink.removeAttribute('aria-disabled');
@@ -217,7 +213,7 @@
       quotedCep = '';
       shippingResults.hidden = true;
       shippingStatus.textContent = '';
-      selectShipping(expressApplies(selectedKit()) ? 'sedex' : 'pac');
+      selectShipping(freeExpress ? 'sedex' : 'pac');
     }
   });
 
@@ -262,19 +258,15 @@
     openDialog(cart);
   }
 
-  function addSelectedKit(skipCart) {
-    const quantity = selectedKit();
-    setCart(quantity);
-
-    const url = skipCart ? checkoutFor(quantity) : null;
-    if (url) location.assign(url);
-    else openCart();
+  function addSelectedKit() {
+    setCart(selectedKit());
+    openCart();
   }
 
   choices.forEach((choice) => choice.addEventListener('change', () => selectOffer(Number(choice.value))));
   document.querySelector('[data-open-cart]').addEventListener('click', openCart);
-  document.querySelector('[data-add]').addEventListener('click', () => addSelectedKit(false));
-  document.querySelector('[data-buy]').addEventListener('click', () => addSelectedKit(true));
+  document.querySelector('[data-add]').addEventListener('click', addSelectedKit);
+  document.querySelector('[data-buy]').addEventListener('click', addSelectedKit);
   document.querySelectorAll('[data-close-cart]').forEach((button) => button.addEventListener('click', () => closeDialog(cart)));
 
   cartKit.addEventListener('change', () => {
@@ -297,9 +289,9 @@
   const photos = [
     { file: 'treno', label: 'Trenó e renas', alt: 'Painel LED com trenó e renas iluminando a frente de uma casa', mobile: 'treno-mobile' },
     { file: 'neve', label: 'Boneco de neve', alt: 'Painel LED de boneco de neve e ajudante do Papai Noel' },
-    { file: 'papai-noel', label: 'Papai Noel', alt: 'Papai Noel em LED, com uma caixa e um saco de presentes', contain: true },
+    { file: 'papai-noel', label: 'Papai Noel', alt: 'Papai Noel em LED, com uma caixa e um saco de presentes' },
     { file: 'arvore-de-natal', label: 'Árvore de Natal', alt: 'Painel LED com árvore de Natal e presentes montado no jardim' },
-    { file: 'painel-recursos', label: 'Recursos do painel', alt: 'Cenas personalizáveis, controle remoto incluso, energia solar, controle pelo app e uso em áreas externas', contain: true },
+    { file: 'painel-recursos', label: 'Recursos do painel', alt: 'Cenas personalizáveis, controle remoto incluso, energia solar, controle pelo app e uso em áreas externas' },
   ];
   const stage = byId('gallery-stage');
   const fullImage = byId('gallery-image');
@@ -310,13 +302,19 @@
   let activePhoto = 0;
   let touchStart;
 
+  function updateGalleryBackdrop() {
+    if (fullImage.currentSrc) stage.style.setProperty('--gallery-backdrop', `url("${fullImage.currentSrc}")`);
+  }
+
+  fullImage.addEventListener('load', updateGalleryBackdrop);
+  if (fullImage.complete) updateGalleryBackdrop();
+
   function showPhoto(index) {
     activePhoto = (index + photos.length) % photos.length;
     const photo = photos[activePhoto];
     mobileSource.srcset = `assets/${photo.mobile || photo.file}.webp`;
     fullImage.src = `assets/${photo.file}.webp`;
     fullImage.alt = photo.alt;
-    stage.classList.toggle('gallery-contain', Boolean(photo.contain));
     byId('photo-label').textContent = photo.label;
     byId('photo-count').textContent = `${activePhoto + 1} / ${photos.length}`;
     byId('gallery-status').textContent = `${activePhoto + 1} de ${photos.length}. ${photo.label}.`;
@@ -456,13 +454,11 @@
   window.LUZ_DE_JARDIM_OFERTA = {
     openDialog,
     closeDialog,
-    expressKits,
     pixSavings: formatPrice(regularUnitPrice - offers.get(1)),
     applyFreeExpress(preview) {
       freeExpress = true;
       previewExpress = preview;
       if (preview) byId('shipping-perk-text').textContent = 'Prévia da entrega com SEDEX grátis.';
-      if (!preview && !expressApplies(selectedKit())) selectOffer(expressKits[0]);
       updateExpressQuote(selectedKit());
       selectShipping('sedex');
     },
