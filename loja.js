@@ -230,7 +230,7 @@
     shippingCep.value = quotedCep;
     byId('shipping-legend').textContent = `Opções para o CEP ${quotedCep}`;
     shippingResults.hidden = false;
-    shippingStatus.textContent = `PAC grátis de 5 a 7 dias úteis ou SEDEX ${expressPrice(selectedKit()) ? 'a 22 reais e 90 centavos' : 'grátis'} de 3 a 5 dias úteis.`;
+    shippingStatus.textContent = `SEDEX ${expressPrice(selectedKit()) ? 'a 22 reais e 90 centavos' : 'grátis'} de 3 a 5 dias úteis ou PAC grátis de 5 a 7 dias úteis.`;
     renderCart();
   });
 

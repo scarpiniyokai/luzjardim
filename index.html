@@ -125,7 +125,7 @@
           <div class="price-block" aria-live="polite">
             <p class="price-anchor">De <s id="headline-anchor">R$ 411,18</s></p>
             <div class="price-line"><strong id="headline-price">R$ 69,90</strong><span><svg class="icon pix" aria-hidden="true"><use href="#i-pix"/></svg> no Pix</span></div>
-            <p class="installment"><span id="installment-price">3x de R$ 137,06</span> <small>· Simulação sobre o preço normal. Promoção fora do parcelamento.</small></p>
+            <p class="installment"><span id="installment-price">3x de R$ 137,06</span> <small>Parcelamento indisponível nesta promoção.</small></p>
           </div>
           <fieldset id="offer-selector" class="offers">
             <legend>Escolha seu kit</legend>
@@ -175,14 +175,14 @@
           <fieldset id="shipping-results" class="shipping-results" hidden>
             <legend id="shipping-legend">Opções de entrega</legend>
             <label class="shipping-option">
-              <input type="radio" name="shipping" value="pac" checked>
-              <span class="shipping-service"><img src="assets/pac.svg" width="545" height="125" alt="PAC"><small>5 a 7 dias úteis</small></span>
-              <strong>Grátis</strong>
-            </label>
-            <label class="shipping-option">
               <input type="radio" name="shipping" value="sedex">
               <span class="shipping-service"><img src="assets/sedex.svg" width="503" height="114" alt="SEDEX"><small>3 a 5 dias úteis</small></span>
               <strong id="sedex-quote-price">R$ 22,90</strong>
+            </label>
+            <label class="shipping-option">
+              <input type="radio" name="shipping" value="pac" checked>
+              <span class="shipping-service"><img src="assets/pac.svg" width="545" height="125" alt="PAC"><small>5 a 7 dias úteis</small></span>
+              <strong>Grátis</strong>
             </label>
             <p class="shipping-help">Confirme a modalidade no checkout.</p>
           </fieldset>
@@ -453,7 +453,7 @@
             <div id="cart-delivery-prompt"><p>PAC grátis em 5 a 7 dias úteis.</p><button class="cart-cep-button" id="cart-cep-button" type="button">Calcular pelo CEP</button></div>
             <div id="cart-delivery-option" hidden>
               <label class="visually-hidden" for="cart-shipping">Modalidade de entrega</label>
-              <select id="cart-shipping"><option value="pac">PAC grátis · 5 a 7 dias úteis</option><option id="cart-sedex-option" value="sedex">SEDEX R$ 22,90 · 3 a 5 dias úteis</option></select>
+              <select id="cart-shipping"><option id="cart-sedex-option" value="sedex">SEDEX R$ 22,90 · 3 a 5 dias úteis</option><option value="pac" selected>PAC grátis · 5 a 7 dias úteis</option></select>
               <p class="shipping-help">Confirme a modalidade no checkout.</p>
             </div>
           </div>
