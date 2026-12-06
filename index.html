@@ -474,30 +474,30 @@
     </div>
   </dialog>
 
-  <dialog class="wheel-dialog" id="wheel-dialog" aria-labelledby="wheel-title" aria-describedby="wheel-disclosure">
+  <dialog class="wheel-dialog" id="wheel-dialog" aria-labelledby="wheel-title" aria-describedby="wheel-subtitle">
     <div class="wheel-panel">
       <div class="wheel-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <button id="close-wheel" type="button" class="icon-button" aria-label="Voltar à loja"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       <p id="wheel-preview" class="wheel-preview" hidden>Prévia da campanha</p>
       <div class="wheel-invite">
-        <p class="wheel-kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Roleta de Natal <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
-        <h2 id="wheel-title">Gire para revelar<br>seu presente</h2>
-        <p class="wheel-disclosure" id="wheel-disclosure">O desconto no Pix já está no preço. Gire para liberar o SEDEX grátis.</p>
+        <h2 id="wheel-title">Roleta Premiada</h2>
+        <p class="wheel-subtitle" id="wheel-subtitle">Gire e garanta seu prêmio</p>
       </div>
-      <div class="wheel-stage" aria-hidden="true">
-        <span class="wheel-pointer"></span>
-        <div class="wheel-disc" id="wheel-disc">
+      <button class="wheel-stage" id="wheel-trigger" type="button" aria-label="Girar a roleta premiada">
+        <span class="wheel-pointer" aria-hidden="true"></span>
+        <span class="wheel-disc" id="wheel-disc" aria-hidden="true">
           <span class="wheel-sector wheel-sector-prize" style="--angle:0deg"><svg class="icon"><use href="#i-truck"/></svg><span>SEDEX<br>grátis</span></span>
           <span class="wheel-sector" style="--angle:60deg"><svg class="icon"><use href="#i-pix"/></svg><strong class="wheel-sector-value" id="wheel-pix-savings">R$ 165,69</strong><span>OFF no Pix</span></span>
           <span class="wheel-sector" style="--angle:120deg"><svg class="icon"><use href="#i-star"/></svg><span>50+ cenas<br>de Natal</span></span>
           <span class="wheel-sector" style="--angle:180deg"><svg class="icon"><use href="#i-box"/></svg><strong class="wheel-sector-value">R$ 0,00</strong><span>Frete via PAC</span></span>
           <span class="wheel-sector" style="--angle:240deg"><svg class="icon"><use href="#i-heart"/></svg><span>30 dias<br>de garantia</span></span>
           <span class="wheel-sector" style="--angle:300deg"><svg class="icon"><use href="#i-shield"/></svg><strong class="wheel-sector-value">R$ 0,00</strong><span>Proteção<br>de entrega</span></span>
-        </div>
-        <span class="wheel-hub"><svg class="icon"><use href="#i-gift"/></svg></span>
-        <span class="wheel-confetti" id="wheel-confetti"></span>
-      </div>
+        </span>
+        <span class="wheel-hub" aria-hidden="true"><svg class="icon"><use href="#i-gift"/></svg></span>
+        <span class="wheel-confetti" id="wheel-confetti" aria-hidden="true"></span>
+      </button>
       <button class="primary-button wheel-button" id="spin-wheel" type="button"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> Girar roleta</button>
+      <span class="visually-hidden" id="wheel-status" role="status"></span>
       <div class="wheel-result" id="wheel-result" aria-live="polite" hidden>
         <strong>SEDEX grátis!</strong>
         <div class="wheel-delivery"><span>R$ 0,00 de frete</span><span>3 a 5 dias úteis</span></div>
