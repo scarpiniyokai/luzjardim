@@ -7,8 +7,8 @@ window.LUZ_DE_JARDIM = {
 
   checkout: {
     1: 'https://checkout.masterfypagamentos.com/link/paineldenatal', // R$ 39,90
-    2: '', // 2 painéis · R$ 69,90
-    3: '', // 3 painéis · R$ 99,90
+    2: 'https://checkout.masterfypagamentos.com/link/kit2paineis', // 2 painéis · R$ 69,90
+    3: 'https://checkout.masterfypagamentos.com/link/kit3paineis', // 3 painéis · R$ 99,90
   },
   // Informe aqui somente checkouts confirmados com SEDEX a R$ 0,00.
   checkoutSedexGratis: {
